@@ -7,6 +7,7 @@ The original M5 baseline is preserved. The review updates add harder test reques
 - [Revised evaluation and experiment protocol](revision/PROTOCOL.md)
 - [Original 20 cases and 20 added cases](revision/cases/)
 - [Rechecked V3 baseline and success across three runs](revision/reports/M5_V3_RECHECK.md)
+- [Draft of the revised M6 evaluation](https://github.com/BashaierAwal/riyadh-travel-planner-m6-multi-agent/blob/m6/review-revision/reports/M6_Review_Report_Draft.md)
 - [Dataset references and licence checks](revision/DATA_SOURCES.md)
 
 The new code and offline checks are available. New formal results will be published with their saved evidence after execution and verification. The original scores below are not results for the added hard cases.
@@ -25,7 +26,7 @@ V3 contains 60 runs from 20 cases and three requested seeds. Of these, 58 return
 
 ## Research question and task
 
-M5 builds the measurement instrument for comparing a single generalist Riyadh travel planner with a coordinated multi-agent treatment in M6. This repository reports the single-agent baseline, not a completed baseline-versus-treatment comparison. User inputs are duration, selected interests and a Low/Medium/High budget category. Required output:one hotel for the trip, exactly two activities and two restaurants per requested day, valid dataset IDs and no repeated activities. Restaurants may repeat.
+M5 builds the measurement instrument for comparing a single generalist Riyadh travel planner with a coordinated multi-agent treatment in M6. This repository reports the single-agent baseline, not a completed baseline-versus-treatment comparison. User inputs are duration, selected interests and a Low/Medium/High budget category. Required output: one hotel for the trip, exactly two activities and two restaurants per requested day, valid dataset IDs and no repeated activities. Restaurants may repeat.
 
 ## Golden set and scoring
 
@@ -62,7 +63,7 @@ python -m pip install -r requirements-gemini.txt
 python scripts/run_checks.py
 ```
 
-The3 original CSVs are in data/. The historical files are in historical/. The unchanged archived cohort remains under evidence/cohorts/ as its original integrity-protected ZIP; verification reads it automatically. All source code is available as ordinary folders, rather than inside an outer project ZIP.
+The three original CSVs are in data/. The historical files are in historical/. The unchanged archived cohort remains under evidence/cohorts/ as its original integrity-protected ZIP; verification reads it automatically. All source code is available as ordinary folders, rather than inside an outer project ZIP.
 
 ## Important distinctions
 - scripts/verify_full_cohort.py checks source fingerprints and therefore must run on matching historical code; the new verify_submission.py handles that isolation automatically.
@@ -75,7 +76,7 @@ Based on the team project at https://github.com/resanrd0522/riyadh-travel-planne
 
 ## Evidence, dependencies and safe use
 
-All saved-evidence inputs required by the supported V3 helper are included. Archived notebooks retain historical execution context; they are not automatically equivalent to the supported root command.45 passing tests with8 SDK tests skipped is possible without optional dependencies; the recorded53-pass run used the pinned optional SDK. Original source and supplementary judge outputs are retained without claiming that all archived live-generation workflows can be rerun from this export. Credentials must stay outside the repository.
+All saved-evidence inputs required by the supported V3 helper are included. Archived notebooks retain historical execution context; they are not automatically equivalent to the supported root command. A run with 45 passing tests and eight SDK tests skipped is possible without optional dependencies; the recorded 53-pass run used the pinned optional SDK. Original source and supplementary judge outputs are retained without claiming that all archived live-generation workflows can be rerun from this export. Credentials must stay outside the repository.
 
 Dataset inclusion supports verification but does not grant additional redistribution or reuse rights. Source descriptions remain in the report; no independent license clearance is implied by publication. See [PUBLIC_RELEASE_NOTES.md](PUBLIC_RELEASE_NOTES.md) for the export scope and limitations.
 
