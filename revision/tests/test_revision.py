@@ -4,16 +4,18 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from m5eval.scoring import load_datasets, score_itinerary
 from revision.constraints import check_plan, coordinates, distance, validate_constraints
 from revision.provider import BudgetError, Gemini, clean_json
-from revision.run import Experiment, ROOT, file_hash
+from revision.run import Experiment, ROOT, digest, file_hash
 from revision.statistics import paired_inference, summarize
 from revision.tools import Tools
 from revision.workflow import run_workflow
 from revision.verify import audit, export
 from revision.cost import estimate_events
+from revision.compare import compare
 
 
 class GeometryAndScoring(unittest.TestCase):
@@ -116,6 +118,23 @@ class GeometryAndScoring(unittest.TestCase):
 
 
 class InferenceTests(unittest.TestCase):
+    def test_component_removal_comparison_requires_shared_settings(self):
+        shared={k:0 for k in ("policy","evidence_mode","temperature","max_repairs","http_per_record","max_output_tokens_per_request",
+                            "pacing_seconds","timeout_seconds","retries","dataset_sha256","source_sha256")}
+        shared.update(model="test-model",cases=[{"case_id":"G01"},{"case_id":"H01"}],seeds=[11,22,33])
+        def rows(condition,value):
+            return [{"condition":condition,"case_id":c,"seed":s,"constraint_pass":value,
+                     "violation_count":1 if value==0 else 0,"IFR":100,"repair_rounds":0,
+                     "tool_calls":3,"system_wall_seconds":1} for c in ("G01","H01") for s in (11,22,33)]
+        main={"status":"complete","study":"main","evidence_mode":"fixture","identity":shared,"rows":rows("treatment",100)}
+        changed={"status":"complete","study":"ablation","evidence_mode":"fixture","identity":copy.deepcopy(shared),"rows":rows("without_repair",0)}
+        with patch("revision.compare.audit",side_effect=[main,changed]):
+            result=compare("main","variant","without_repair")
+            self.assertEqual(result["statistics"]["combined"]["constraint_pass"]["paired_second_minus_first"]["mean_difference"],-100)
+        changed["identity"]["model"]="other-model"
+        with patch("revision.compare.audit",side_effect=[main,changed]):
+            with self.assertRaises(ValueError):compare("main","variant","without_repair")
+
     def test_cost_includes_thinking_and_remains_separate_from_billing(self):
         prices=json.loads((ROOT/"revision/PRICING.json").read_text())
         events=[{"kind":"http_request","number":1,"model":"gemini-3.5-flash-lite"},
@@ -240,6 +259,19 @@ class ProviderTests(unittest.TestCase):
             self.assertTrue((exp.root/"analysis/REPORT.md").exists())
             self.assertEqual(result["statistics"]["combined"]["constraint_pass"]["conditions"]["baseline"]["mean"],100)
             self.assertIsNone(result["statistics"]["combined"]["IFR"]["conditions"]["baseline"]["pass3"])
+            # Even if a changed journal and record are re-hashed, the audit must
+            # reject a tool payload that does not replay from the frozen CSVs.
+            case_,seed,condition,repeat=next(exp.schedule())
+            folder=exp.folder(case_,seed,condition,repeat)
+            events=[json.loads(x) for x in (folder/"events.jsonl").read_text().splitlines()]
+            next(e for e in events if e["kind"]=="tool_result" and e["name"]=="find_hotels")["result"]=[]
+            (folder/"events.jsonl").write_text("\n".join(json.dumps(e) for e in events)+"\n")
+            saved=json.loads((folder/"record.json").read_text())
+            saved["events_sha256"]=digest(events)
+            (folder/"record.json").write_text(json.dumps(saved))
+            (folder/"record.sha256").write_text(file_hash(folder/"record.json"))
+            with self.assertRaisesRegex(ValueError,"replay"):
+                audit(exp.root)
 
     def test_partial_cohort_has_no_formal_summary(self):
         backend=Gemini("test-secret-key",200,transport=lambda m,b:{},sleep=lambda t:None)

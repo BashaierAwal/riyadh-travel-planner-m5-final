@@ -111,7 +111,7 @@ class Gemini:
     def complete(self, prompt, tools, seed, model, emit, *, allowed, max_requests=12):
         contents = [{"role": "user", "parts": [{"text": prompt}]}]
         for _ in range(max_requests):
-            body = {"contents": contents, "generationConfig": {"temperature": 0, "seed": seed}}
+            body = {"contents": contents, "generationConfig": {"temperature": 0, "seed": seed, "maxOutputTokens": 8192}}
             if allowed:
                 body["tools"] = [{"functionDeclarations": declarations(allowed)}]
             response = self.request(model, body, emit)

@@ -133,6 +133,9 @@ def export(directory, *, project=ROOT, allow_partial=False):
             result["statistics"][subset]={metric:summarize(selected,metric,
                 seeds=result["identity"]["seeds"],conditions=result["identity"]["conditions"],expected_cases=cases)
                 for metric in ("APM","RBM","HBM","IFR","RTC","constraint_pass","violation_count","repair_rounds","tool_calls","system_wall_seconds")}
+            if result["study"]=="ablation":
+                for value in result["statistics"][subset].values():
+                    value.pop("paired_second_minus_first",None)
     if result["study"]=="seed_check" and result["status"]=="complete":
         a,b=sorted(records,key=lambda r:r["repeat"])
         readable=all(r["result"]["itinerary"] is not None for r in (a,b))

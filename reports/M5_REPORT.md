@@ -103,7 +103,7 @@ The supplementary LLM-as-a-Judge assessment is additional qualitative evidence, 
 
 The journals contain 132 attempted HTTP requests: 122 responses with status 200, five with 429, four with 503 and one with 504. Some requests succeeded after a retry. HTTP errors and failed runs have different counts because one run can contain several requests. Both failed run records were retained.
 
-Mean recorded adapter time was 5,386.64 ms per run, with a range of 1,275.29–35,178.40 ms. These timings include the adapter's attempts/retry waits but exclude inter-run pacing, setup and download time; they are not end-to-end cohort throughput. Raw observable response metadata sums to 153,718 prompt tokens and 18,339 candidate tokens. These are logged usage counts, not a billing receipt. Currency cost remains null. No billing upgrade or purchase was performed.
+Mean recorded adapter time was 5,386.64 ms per run, with a range of 1,275.29–35,178.40 ms. These timings include the adapter's attempts/retry waits but exclude inter-run pacing, setup and download time; they are not end-to-end cohort throughput. Raw observable response metadata sums to 153,718 prompt tokens and 18,339 candidate tokens. These are logged usage counts, not a billing receipt. Actual billed cost remains unknown. Dated per-case list-price estimates from the saved usage are now available in [the cost recheck](../revision/reports/M5_V3_COST_ESTIMATES.json). No billing upgrade or purchase was performed.
 
 ## Historical evidence and qualitative material
 

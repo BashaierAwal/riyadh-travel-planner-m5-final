@@ -17,3 +17,5 @@ The eleven structural failures comprise nine plans with repeated activities and 
 The current tests leave little room for improvement: all readable plans match the hotel and restaurant budget labels. RTC also reaches 100% for the two failed generations. It therefore measures tool coverage, not successful planning. The new distance, SAR hotel cap and competing-interest cases address this limit.
 
 The original design can reuse a highly ranked activity when too few matching unique activities exist. That observation motivates checking and repairing complete plans, but the new component-removal experiments are still required to test whether repairs or the feasibility specialist explain any improvement.
+
+Per-case list-price estimates are in M5_V3_COST_ESTIMATES.json. They use the exact recorded model and official prices checked on 27 November 2026. Failed requests or missing usage leave a partial observed subtotal rather than an invented complete cost. These estimates do not establish what the account was charged.

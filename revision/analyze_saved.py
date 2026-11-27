@@ -9,6 +9,7 @@ import zipfile
 from m5eval.scoring import load_datasets, score_itinerary
 from .run import ROOT, file_hash, write_json
 from .statistics import summarize
+from .cost import estimate_events
 
 
 def rows_from_records(records, data):
@@ -56,10 +57,25 @@ def main():
     result={"scope":"Original M5 V3 records; no new model calls; no hard-case results",
             "archive_sha256":file_hash(archive),"records":60,"statistics":{},"failures":failures,
             "failure_counts":dict(Counter(f["label"] for f in failures))}
+    prices=json.loads((ROOT/"revision/PRICING.json").read_text())
+    costs={}
+    for record in records:
+        transformed=[]
+        for event in record["generation_result"].get("trace",[]):
+            if event["kind"]=="http_request":
+                transformed.append({"kind":"http_request","number":event["request_number"],
+                                    "model":record["metadata"]["model"]})
+            elif event["kind"]=="http_response":
+                transformed.append({"kind":"http_response","number":event["request_number"],
+                                    "status":event["status_code"],"body":event["body"]})
+        costs[f"{record['case_id']}_seed{record['seed']}"]=estimate_events(transformed,prices)
     for metric in ("APM","RBM","HBM","IFR","RTC"):
         result["statistics"][metric]=summarize(rows,metric,conditions=("baseline",),expected_cases=cases)
     args.output.mkdir(parents=True,exist_ok=True)
     write_json(args.output/"M5_V3_RECHECK.json",result)
+    write_json(args.output/"M5_V3_COST_ESTIMATES.json",{
+        "scope":"Historical V3 usage at standard uncached list prices checked on 27 November 2026; not actual billing",
+        "records":costs})
     report=["# Review of the original M5 baseline", "",
         "The baseline is V3: 60 saved runs from 20 fixed cases and three requested seeds. "
         "All scores below were recalculated from the saved plans and unchanged CSVs. V2 is historical only. "
@@ -80,6 +96,9 @@ def main():
         "The original design can reuse a highly ranked activity when too few matching unique activities exist. "
         "That observation motivates checking and repairing complete plans, but the new component-removal experiments are "
         "still required to test whether repairs or the feasibility specialist explain any improvement."]
+    report += ["","Per-case list-price estimates are in M5_V3_COST_ESTIMATES.json. They use the exact recorded model and "
+        "official prices checked on 27 November 2026. Failed requests or missing usage leave a partial observed subtotal "
+        "rather than an invented complete cost. These estimates do not establish what the account was charged."]
     (args.output/"M5_V3_RECHECK.md").write_text("\n".join(report)+"\n")
     if args.m6_records:
         paths=sorted(args.m6_records.glob("*/record.json"))

@@ -10,6 +10,7 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import subprocess
 import time
 
 from m5eval.scoring import load_datasets
@@ -42,6 +43,14 @@ def write_json(path, value):
 
 def now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def commit_at(project):
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=project,
+                                       stderr=subprocess.DEVNULL, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 class Experiment:
@@ -78,8 +87,9 @@ class Experiment:
         source_paths = sorted((self.project / "revision").glob("*.py")) + [
             self.project / "m5eval/scoring.py", self.project / "m5eval/__init__.py"]
         self.identity = {"version": version, "policy": VERSION, "study": study, "evidence_mode": backend.mode,
+            "code_commit": commit_at(self.project),
             "model": model, "coordinator_model": coordinator_model if study=="strong_coordinator" else None,
-            "temperature": 0, "max_repairs": 3, "http_per_record": 60,
+            "temperature": 0, "max_output_tokens_per_request": 8192, "max_repairs": 3, "http_per_record": 60,
             "pacing_seconds": backend.pacing, "timeout_seconds": backend.timeout,
             "retries": 0, "cases": cases, "seeds": seeds, "conditions": conditions,
             "dataset_sha256": {name: file_hash(self.project / "data" / f"{name}.csv") for name in self.data},
@@ -160,6 +170,8 @@ class Experiment:
                     stream.write(json.dumps(event, ensure_ascii=False, allow_nan=False)+"\n")
                     stream.flush()
                     os.fsync(stream.fileno())
+                if event["kind"]=="agent_started":
+                    print("PROGRESS", folder.name, event["stage"], flush=True)
             result = run_workflow(case, seed, condition, self.backend, self.data, self.identity["model"], emit,
                                   coordinator_model=self.identity["coordinator_model"])
             responses = [e for e in events if e["kind"]=="http_response" and isinstance(e.get("body"), dict)]

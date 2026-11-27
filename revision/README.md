@@ -30,6 +30,8 @@ The command makes live model requests. The pilot uses P00 only, separate from th
 
 For the full study, choose `main`, `ablation`, `second_model`, `strong_coordinator` or `seed_check`. A second model needs `--second-model`; a different coordinator needs `--coordinator-model`. Each experiment has a separate version. Run records and manifests are saved under `revision/runs`, or in an explicit separate output directory such as persistent Drive storage. Completed records are never overwritten on resume.
 
+After both grids are complete, compare a component-removal condition with the full team using `python -m revision.compare MAIN_FOLDER ABLATION_FOLDER without_feasibility` (or `without_repair`). Use the same command with the coordinator-only folder and `strong_coordinator`. The comparison refuses mismatched cases, data, models or shared policies. `python -m revision.cost RUN_FOLDER` exports per-case usage-based list-price estimates separately from actual billing.
+
 ## Current scope
 
 The revised code and offline checks can be inspected before live execution. New experimental results must be backed by saved complete run records. Preparation, fixture checks, earlier M5 results and earlier M6 results must not be described as completed hard-case experiments.

@@ -16,16 +16,18 @@ Updated 27 November 2026. This page separates implemented changes from experimen
 | Verify repeated-seed behavior | Separate two-run check prepared; no live result recorded yet. |
 | Remove components and try another model | Experiment schedules prepared; live results pending. |
 | Test a higher-capacity coordinator | Separate condition prepared; model availability and access must be checked. |
-| Estimate cost per case | Dated prices and usage-based calculation prepared for the selected text models; actual billing remains separate. |
+| Estimate cost per case | Dated prices and usage-based calculation prepared for the selected text models; actual billing remains separate. Original V3 per-case estimates are available. |
 | Explain failures using real examples | Original M5 failures recounted and saved. Revised failure reports will use new run evidence. |
 | Cite datasets and check licences | Five upstream sources identified. Restaurant licence is Unknown; shopping-source terms conflict. These points remain unresolved. |
 
 ## Verification completed
 
-Twenty-two new offline tests passed. They include an independent route-distance check, adversarial plan checks, a complete fixture pilot, journal replay, recovery checks and refusal of partial comparative results. These are software tests, not live model-performance results.
+Twenty-three new offline tests passed. They include an independent route-distance check, adversarial plan checks, a complete fixture pilot, journal replay, recovery checks and refusal of partial comparative results. These are software tests, not live model-performance results.
 
 The original evidence verifier passed for all 60 M5 baseline records. The original test suite ran with 45 passing tests and eight optional SDK tests skipped because that SDK is not installed in this local environment. No claim is made that those eight tests ran during this revision.
 
 ## Experiments
 
 No new formal hard-case results are claimed on this page. Completed live experiments will be linked here only after their saved evidence has been checked. Earlier M6 results remain separate and do not stand in for the revised comparison.
+
+The [first live development pilot](reports/PILOT_v1.md) completed both systems successfully. Its saved evidence passed verification in Colab and locally. It is separate from the formal tests.

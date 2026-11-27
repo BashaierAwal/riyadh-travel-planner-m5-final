@@ -60,7 +60,7 @@ Retain all failed records. Label problems as no output, unknown dataset place, r
 
 ## Execution and recovery
 
-Temperature is zero. Each stage has at most 12 HTTP requests; each record has at most 60. Use at least 12 seconds between HTTP request starts and a 60-second request timeout. Both systems use the same ceilings. There are no hidden provider retries. On a service or request-budget error, preserve the failed record and stop the batch. Do not delete and retry a failed completed record to obtain a better result. An interrupted folder needs inspection before a separately documented recovery.
+Temperature is zero. Each request has an 8,192-output-token ceiling, including thinking tokens when counted by the provider. Each stage has at most 12 HTTP requests; each record has at most 60. Use at least 12 seconds between HTTP request starts and a 60-second request timeout. Both systems use the same ceilings. There are no hidden provider retries. On a service or request-budget error, preserve the failed record and stop the batch. Do not delete and retry a failed completed record to obtain a better result. An interrupted folder needs inspection before a separately documented recovery.
 
 The session has an explicit HTTP cap and maximum number of new records. The source, datasets, cases, model settings and ordering are fingerprinted. The run writes and flushes each event immediately. Resume checks identity, record hashes, journal hashes and scores. Formal analysis refuses an incomplete grid. Fixture runs test software and must never appear as model-performance results.
 
