@@ -3,6 +3,7 @@
 The original M5 baseline is preserved. The review updates add harder test requests and a separate revised M6 evaluation using the same approved datasets.
 
 - [Review updates and current status](revision/STATUS.md)
+- [Verified experiment checkpoint and current execution](revision/reports/PROGRESS.md)
 - [Revised evaluation and experiment protocol](revision/PROTOCOL.md)
 - [Original 20 cases and 20 added cases](revision/cases/)
 - [Rechecked V3 baseline and success across three runs](revision/reports/M5_V3_RECHECK.md)
