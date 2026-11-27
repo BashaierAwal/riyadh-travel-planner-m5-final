@@ -133,3 +133,9 @@ An additional **qualitative, supplementary** saved-itinerary evaluation using `g
 ## Verification chronology
 
 7 November: primary Baseline V3 evidence and its numerical scores were preserved; early judge attempts had no completed grades. 10 November: supplementary judge results covered the 58 generated itineraries (mean4.522/5), excluding the same two generation failures. 11 November submission review: the 53-test suite and isolated historical-source V3 audit passed without generating new model outputs. The cleaned notebook retains earlier execution outputs and documents the verified workflow; those outputs are not evidence of a new execution of that exact cleaned notebook.
+
+## Dataset references and licences checked on 27 November 2026
+
+The activity table combines Riyadh Entertainment and Riyadh Mall by Meshal Alsanari with Audiala Places by Audiala. The two Kaggle pages show MIT metadata; the shopping page also states non-commercial research use, so its terms need clarification. Audiala lists CC BY 4.0 and requests attribution to Audiala, audiala.com. The hotel source, Riyadh Hotels by Mohammed Alsubaie, lists Apache 2.0. Riyadh Restaurants 20K by Fahd (fahd09) lists its licence as Unknown. Permission to redistribute that source has not been confirmed. The processed data files remain unchanged.
+
+Titles, owners, original URLs, access dates and the remaining questions are documented in [Dataset references and licence checks](../revision/DATA_SOURCES.md). These are source-page observations, not a claim that every redistribution right has been cleared.
