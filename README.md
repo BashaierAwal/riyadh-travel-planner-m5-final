@@ -1,4 +1,14 @@
-# Riyadh Travel Planner — M5 Final Submission
+# Riyadh Travel Planner — M5 Evaluation
+
+The original M5 baseline is preserved. The review updates add harder test requests and a separate revised M6 evaluation using the same approved datasets.
+
+- [Review updates and current status](revision/STATUS.md)
+- [Revised evaluation and experiment protocol](revision/PROTOCOL.md)
+- [Original 20 cases and 20 added cases](revision/cases/)
+- [Rechecked V3 baseline and success across three runs](revision/reports/M5_V3_RECHECK.md)
+- [Dataset references and licence checks](revision/DATA_SOURCES.md)
+
+The new code and offline checks are available. New formal results will be published with their saved evidence after execution and verification. The original scores below are not results for the added hard cases.
 
 The project files are directly available below; no external attachment is required for saved-result verification. This submission export incorporates the team repository and separately supplied historical source files, with documentation cleanup. Scientific code, original datasets, saved baseline evidence and supplementary judge scores remain unchanged.
 

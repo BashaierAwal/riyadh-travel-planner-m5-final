@@ -1,5 +1,7 @@
 # M5: Evaluation of the Riyadh single-agent travel planner
 
+Review updates are tracked in [the revision status](../revision/STATUS.md). The original 20 cases, CSV files, scorer and V3 evidence remain unchanged. The [extended protocol](../revision/PROTOCOL.md) adds twenty harder requests and a separately versioned M6 comparison. [Dataset references and displayed licences](../revision/DATA_SOURCES.md) are now documented; unresolved terms are identified.
+
 ## Study status
 
 On 7 November 2026, experiment `baseline-v3-20261107` tested twenty fixed cases with seeds 11, 22 and 33, giving sixty run records. The saved records include responses, tool calls, errors and file checksums. Credentials are excluded from the evidence. A separate Python implementation recalculated every score and checked the saved summary against the CSV datasets. All sixty records passed these checks.
@@ -107,13 +109,7 @@ Mean recorded adapter time was 5,386.64 ms per run, with a range of 1,275.29–3
 
 The original project archive contained 75 source files and three unchanged CSV datasets. The historical source notebooks and course materials remain in the private archive. The final repository now includes the three original CSV datasets and two historical source TXT files needed by the supported V3 verification path. The repository preserves the selected evaluation code, reports, and saved evidence. Historical V2 has sixty score records with matching saved inputs, but its original full itineraries and argument/result traces were not recovered from available backups, notebook outputs or Desktop copies. Its score arithmetic can be checked; the original outputs cannot be independently rescored.
 
-| Historical V2 metric | Recorded mean (%) | Across-run sample SD (n=60) | Between-seed-mean SD (n=3) |
-|---|---:|---:|---:|
-| APM | 96.83 | 8.47 | 0 |
-| RBM | 100 | 0 | 0 |
-| HBM | 100 | 0 | 0 |
-| IFR | 85 | 36.01 | 0 |
-| RTC | 100 | 0 | 0 |
+V2 scores are historical only. They are not used as the baseline for the final analysis because their original full outputs cannot be independently rescored.
 
 Twenty later supplementary itineraries were independently rescored; all eighty output-metric comparisons agree with recorded seed-11 score rows. Matching scores do not establish identity with the missing original generations. The earlier G01/seed11 pilot is separately preserved and audited, and is not substituted into V3.
 
