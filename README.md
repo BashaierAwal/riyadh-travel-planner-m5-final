@@ -1,21 +1,20 @@
 # Riyadh Travel Planner — M5 Evaluation
 
-The original M5 baseline is preserved. The review updates add harder test requests and a separate revised M6 evaluation using the same approved datasets.
+The revised M5 report and evaluation instrument are available in this repository. The approved datasets, original twenty cases and sixty V3 baseline records are preserved. Twenty separate hard cases add distance, hotel-cost and competing-interest constraints.
 
-- [Review updates and current status](revision/STATUS.md)
-- [Verified experiment checkpoint and current execution](revision/reports/PROGRESS.md)
-- [Revised evaluation and experiment protocol](revision/PROTOCOL.md)
-- [Original 20 cases and 20 added cases](revision/cases/)
-- [Rechecked V3 baseline and success across three runs](revision/reports/M5_V3_RECHECK.md)
-- [Draft of the revised M6 evaluation](https://github.com/BashaierAwal/riyadh-travel-planner-m6-multi-agent/blob/m6/review-revision/reports/M6_Review_Report_Draft.md)
-- [Dataset references and licence checks](revision/DATA_SOURCES.md)
+- [Revised M5 report](reports/M5_REPORT.md)
+- [Primary V3 results, variation and pass³](reports/BASELINE_V3_RESULTS.md)
+- [Original twenty cases and twenty added cases](revision/cases/)
+- [Shared checking and repair protocol](revision/PROTOCOL.md)
+- [Review changes and remaining work](revision/STATUS.md)
+- [Dataset references and licence questions](revision/DATA_SOURCES.md)
 
-The new code and offline checks are available. New formal results will be published with their saved evidence after execution and verification. The original scores below are not results for the added hard cases.
+M5 reports the original single-agent baseline and defines the extended evaluation. The matched single-agent versus team comparisons and model/component experiments are ongoing M6 work. Their partial results are recorded in [experiment progress](revision/reports/PROGRESS.md), with saved evidence, and are not presented as completed M5 findings.
 
-The project files are directly available below; no external attachment is required for saved-result verification. This submission export incorporates the team repository and separately supplied historical source files, with documentation cleanup. Scientific code, original datasets, saved baseline evidence and supplementary judge scores remain unchanged.
+Dataset references and displayed licences have been checked. Permission to redistribute the restaurant data and the conflicting shopping-source terms still need clarification. The original CSVs have not been changed.
 
 ## Read first
-- [Final M5 report](reports/M5_REPORT.md)
+- [Revised M5 report](reports/M5_REPORT.md)
 - [Final Baseline V3 primary results](reports/BASELINE_V3_RESULTS.md)
 - [Historical V2 results — not the final V3 summary](reports/RESULTS.md)
 - [Supplementary judge results and limitations](reports/llm_judge/JUDGE_REPORT.md)
@@ -30,33 +29,33 @@ M5 builds the measurement instrument for comparing a single generalist Riyadh tr
 
 ## Golden set and scoring
 
-Twenty fixed cases cover durations1–5 days, three budget categories and single/mixed interests; requested seeds11/22/33 yield60 records. There is no single mandatory reference itinerary: ground truth combines fixed structural rules with eligibility filters over the frozen datasets. [golden_contract.json](reports/golden_contract.json) records acceptance rules and eligible-candidate counts, not all eligible place IDs. G05/G08/G15 retain matching-activity ceilings of90%,66.67% and80%; their difficulty does not justify changing denominators or dropping cases.
+Twenty fixed cases cover durations 1–5 days, three budget categories and single/mixed interests; requested seeds 11/22/33 yield 60 records. There is no single mandatory reference itinerary: ground truth combines fixed structural rules with eligibility filters over the frozen datasets. [golden_contract.json](reports/golden_contract.json) records acceptance rules and eligible-candidate counts, not all eligible place IDs. G05/G08/G15 retain matching-activity ceilings of 90%, 66.67% and 80%; their difficulty does not justify changing denominators or dropping cases.
 
 | Metric | Operational meaning |
 |---|---|
 | APM | Unique valid matching activities in required slots / (2 × requested days), as a percentage |
 | RBM | Valid budget-matching restaurants in required slots / (2 × requested days), as a percentage |
-| HBM | One valid budget-matching hotel:0 or100 per itinerary |
-| IFR | Structural/dataset validity:0 or100 per itinerary; averaged over all runs |
-| RTC | Distinct required tool names observed in the final attempt /3, as a percentage |
+| HBM | One valid budget-matching hotel: 0 or 100 per itinerary |
+| IFR | Structural/dataset validity: 0 or 100 per itinerary; averaged over all runs |
+| RTC | Distinct required tool names observed in the final attempt / 3, as a percentage |
 
-Missing outputs remain in the primary denominator. IFR does not certify geography, opening hours, live prices or bookings; RTC does not prove correct arguments, tool execution or final grounding. The report separates variation across runs, case means and three seed means using sample SD(n−1). Seed effectiveness is not independently established.
+Missing outputs remain in the primary denominator. IFR does not certify geography, opening hours, live prices or bookings; RTC does not prove correct arguments, tool execution or final grounding. The report separates variation across runs, case means and three seed means using sample SD (n−1). Structural pass³ is 80% of the original cases. A separate revised-policy G01 check returned identical readable plans in two runs with seed 11; this does not establish general provider determinism. See [the saved seed-check evidence](revision/reports/PREFLIGHT_v2.md).
 
 ## Component and end-to-end checks
 
-Component checks test frozen activity/restaurant/hotel search functions for eligibility, filtering, exclusions, limits and repeatability. End-to-end evaluation checks the saved full itineraries. These are complementary: correct tool calls can still end in malformed JSON or an invalid plan. The supplementary58-plan model judge is separate from the60-run primary numerical study, with inconsistent feasibility judgments disclosed.
+Component checks test frozen activity/restaurant/hotel search functions for eligibility, filtering, exclusions, limits and repeatability. End-to-end evaluation checks the saved full itineraries. These are complementary: correct tool calls can still end in malformed JSON or an invalid plan. The supplementary 58-plan model judge is separate from the 60-run primary numerical study, with inconsistent feasibility judgments disclosed.
 
 ## Verify offline
-Use Python3.11 or3.12. Clone or download this repository, then run from its root:
+Use Python 3.11 or 3.12. Clone or download this repository, then run from its root:
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/verify_submission.py
 ```
 
-The helper checks the supplied historical TXT hashes, creates a temporary copy, restores those two historical modules there, then independently audits the saved60-run cohort. Your current code and original evidence are never overwritten. No Gemini key or live model calls are required.
+The helper checks the supplied historical TXT hashes, creates a temporary copy, restores those two historical modules there, then independently audits the saved 60-run cohort. Your current code and original evidence are never overwritten. No Gemini key or live model calls are required.
 
-To run all53 tests, including mocked SDK integration checks:
+To run all 53 tests, including mocked SDK integration checks:
 
 ```bash
 python -m pip install -r requirements-gemini.txt
@@ -72,7 +71,7 @@ The three original CSVs are in data/. The historical files are in historical/. T
 - reports/llm_judge/M5_LLM_Judge_Evaluation.ipynb is an archived LIVE judge notebook; do not Run all merely to verify saved scores.
 - IFR is structural feasibility, not live travel-time or booking certification. RTC is tool-name coverage, not proof of correct final selection.
 
-Based on the team project at https://github.com/resanrd0522/riyadh-travel-planner-m5 . Student contribution statements must identify actual work; no allocation of authorship is inferred. Model/data provenance remains documented in the reports.
+Based on the [team M5 project](https://github.com/resanrd0522/riyadh-travel-planner-m5). Model and data provenance remain documented in the reports.
 
 ## Evidence, dependencies and safe use
 

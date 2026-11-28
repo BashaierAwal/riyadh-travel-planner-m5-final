@@ -37,5 +37,30 @@
       "local_error": "find_hotels() missing 1 required positional argument: 'budget_level'",
       "recorded_error": "Tools.find_hotels() missing 1 required positional argument: 'budget_level'"
     }
-  ]
+  ],
+  "supported_python_verification": {
+    "python": "3.12.14",
+    "result": "PASS",
+    "uses_unchanged_verifier": true,
+    "error_text_mappings_required": false,
+    "receipt": {
+      "status": "incomplete",
+      "evidence_mode": "live",
+      "completed": 103,
+      "expected": 240,
+      "route_tolerance_km": 1e-12,
+      "rounding_comparisons": 6,
+      "maximum_difference_km": 1.4210854715202004e-14,
+      "execution_priority": {
+        "registered_at_utc": "2026-11-28T08:01:14.054511+00:00",
+        "worker_sha256": "c95bc39ceb2fc45e01aee8e34e2a49ce489eea67194aad89859bd7edb243f7dc",
+        "queue_sha256": "6fc0598df20f4f494439674e4b8be8817fc257841d711226b707b297739f2787",
+        "finish_started_original_cases": []
+      },
+      "raw_integrity_checks": "Exact manifest, source, dataset, record and journal hashes",
+      "other_replay_checks": "Exact IDs, tool-result ordering, scores, rule decisions and non-route values",
+      "scope": "Only derived routes[index].km numbers allow the stated absolute tolerance. Generation rules and scores are unchanged.",
+      "verifier_sha256": "50ba84332ea495034e9187c81bd030ac2d12302f9ef083355c6a57ae6eb8b015"
+    }
+  }
 }

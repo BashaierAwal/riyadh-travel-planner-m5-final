@@ -1,6 +1,6 @@
 # M5: Evaluation of the Riyadh single-agent travel planner
 
-Review updates are tracked in [the revision status](../revision/STATUS.md). The original 20 cases, CSV files, scorer and V3 evidence remain unchanged. The [extended protocol](../revision/PROTOCOL.md) adds twenty harder requests and a separately versioned M6 comparison. [Dataset references and displayed licences](../revision/DATA_SOURCES.md) are now documented; unresolved terms are identified.
+This revised M5 report presents the verified single-agent baseline and the extended evaluation method. It keeps the approved datasets, original twenty requests and all sixty V3 records unchanged. Twenty separate hard cases add checkable distance, hotel-cost and competing-interest rules. The matched system comparisons, component-removal runs and model comparisons belong to the ongoing M6 evaluation; their partial results are not presented as completed findings here. Dataset references are included below, with two unresolved permission questions stated explicitly.
 
 ## Study status
 
@@ -41,9 +41,44 @@ We use RTC (Required Tool Coverage) as the trajectory metric: distinct requested
 
 V3 uses `gemini-3.5-flash-lite`, temperature zero, seeds 11/22/33, google-genai 1.30.0, and the original baseline prompt and search tools. Each run allows up to three generation attempts, ten remote calls per attempt and a 30-second timeout per request. The scorer, `m5-offline-v3`, checks strict JSON syntax and integer day numbers. These checks were fixed before V3 and were not relaxed for its failed response. Earlier V1 repairs handled a `json` prefix and converted non-finite tool-result values such as NaN before sending them to the model.
 
-The saved experiment settings and file checksums identify the code, data and inputs used. The full record is described in `docs/REPRODUCIBILITY.md`. We requested the three seed values, but their effect at the provider has not been verified.
+The saved experiment settings and file checksums identify the code, data and inputs used. The full record is described in [Reproducibility](../docs/REPRODUCIBILITY.md). V3 requested the three seed values; the original experiment did not independently establish their effect. During the revision, a separate repeated-seed check was completed under the revised shared policy, as described below. It does not retroactively establish seed control for all V3 runs.
 
 Execution began with three-record chunks on the existing free-tier project. After an exhausted per-minute 429 error, execution resumed only unstarted pairs with twelve-second pauses between records. Generation settings remained fixed. A malformed response was inspected and retained without retrying that saved pair. The scheduling change and snapshots are documented in `audit/COHORT_EXECUTION_NOTES.md`. Pauses reduce request bursts but do not guarantee quota availability.
+
+## Added hard cases and constraint checks
+
+The original G01–G20 requests remain fixed. H01–H20 are a separate set of twenty harder requests designed before their model outputs were examined. Each combines two interests, a daily distance limit and an accommodation cap in SAR. The cases use five interest pairs and four scenarios:
+
+| Scenario | Days | Budget category | Maximum km per day | Hotel cap in SAR | Nights |
+|---|---:|---|---:|---:|---:|
+| 1 | 1 | Low | 25 | 350 | 1 |
+| 2 | 2 | Medium | 40 | 750 | 1 |
+| 3 | 2 | High | 50 | 1,400 | 1 |
+| 4 | 3 | Low | 40 | 900 | 2 |
+
+The interest pairs are Shopping with Entertainment, Culture & History with Shopping, Nature & Outdoors with Entertainment, Religious with Shopping, and Landmarks & Sightseeing with Entertainment. Each interest must occupy at least as many distinct activity slots as there are requested days, counted over the whole trip. With two slots per day, the two requirements compete for the same fixed number of slots.
+
+Daily distance follows hotel → activity 1 → restaurant 1 → activity 2 → restaurant 2 → hotel. It is the sum of great-circle distances from the recorded coordinates, using an Earth radius of 6,371.0088 km. This measures straight-line travel distance, not road distance or journey time. Hotel cost is `median_price × nights`; nights are explicitly `max(1, days − 1)`. The cap covers accommodation only and uses historical dataset prices.
+
+Coordinates are available for all 1,125 activities and 19,345 restaurants, and for 23 of the 55 hotels. The shared searches for H01–H20 return places with recorded coordinates. Original requests keep access to the original candidate set. No coordinates are guessed, and no CSV values are changed.
+
+Every hard case has a saved feasible example checked against the frozen data. These examples demonstrate that the stated rules can be satisfied; they are not mandatory reference itineraries and are never passed to the planning models. H01–H20 are not used for prompt tuning. The separate development case P00 checks execution and output handling.
+
+The deterministic checker in [revision/constraints.py](../revision/constraints.py) returns each broken rule and its details. Its violation count is the number of entries in that list: failed structural rules, daily routes over their limits, hotel-category or hotel-cost failures, mismatching restaurant slots, and unmet interest quotas. A missing coordinate or price prevents the corresponding check from passing. No readable output receives a no-output violation and fails complete-constraint success. Such failures are reported separately so an unmeasurable route cannot appear better than a measured but invalid route.
+
+The extended measurements retain APM, RBM, HBM, structural IFR and RTC, and add violation count, complete-constraint success, repair rounds, executed tool calls, HTTP requests, tokens and latency. Complete-constraint success also requires every selected place to have appeared in a successful search result. [The case files](../revision/cases/) and [full protocol](../revision/PROTOCOL.md) specify the inputs and rules.
+
+## Shared checking and repair policy for M6
+
+Both revised systems receive the same datasets, requests, coordinate fields, search ranking and whole-plan checker. The single agent plans and repairs its own itinerary. In the team, the activity specialist proposes activities, the feasibility specialist prepares and checks a complete draft, and the coordinator returns or repairs the final plan. A role name alone is not evidence of checking: executed checker calls are logged.
+
+The checker reports problems without editing a plan. Both systems may make at most three outer repair rounds. Each round saves the proposed plan, violations found, problems fixed, newly introduced problems and executed tool calls. Per-stage and per-record request limits are also recorded. A failed final stage remains a failure; an intermediate draft cannot replace a missing final answer.
+
+The main matched comparison uses all forty cases, three seeds and both systems. It reports original and hard cases separately. The analysis code reports mean ± sample SD of the three seed means, pass³, one mean paired difference per case, a 95% interval from 20,000 case-level bootstrap draws, and a paired sign-flip test. The case stays together with all its seeds during resampling. Partial groups cannot produce a final comparative table.
+
+Removing the feasibility specialist, removing the repair loop, running a second model and changing only the coordinator are M6 experiments. Their purpose is to test what drives a difference, rather than assume that a team improves performance. They are still incomplete. The original V3 baseline remains the M5 baseline, while the revised matched comparison runs its own baseline because its tools and repair policy differ.
+
+A separate G01 check ran twice with seed 11, gemini-3.5-flash-lite and the same revised settings. Both plans were readable, passed the checks and were identical; each used three HTTP requests. This confirms repeatability for that pair only. It does not establish that Gemini always honors seeds or that different seeds produce different outputs. [The preflight record](../revision/reports/PREFLIGHT_v2.md) links the saved evidence. These two records are not pooled with the sixty original V3 runs.
 
 ## Primary V3 results
 
@@ -63,9 +98,11 @@ All twenty cases have a record for each of the three seeds. Tables display two d
 | 22 | 91.83 | 95.00 | 95.00 | 80.00 | 100.00 |
 | 33 | 96.83 | 100.00 | 100.00 | 85.00 | 100.00 |
 
+The mean ± SD over the three seed means is 93.50 ± 2.89% for APM, 96.67 ± 2.89% for RBM and HBM, 81.67 ± 2.89% for IFR, and 100.00 ± 0.00% for RTC. **Structural pass³ is 80%: sixteen of the twenty cases pass IFR on all three runs.** This historical pass³ does not certify the added distance, accommodation-cost or search-grounding rules.
+
 The SD across seed means is about 2.89 percentage points for the four output metrics and zero for RTC. The two G07 failures occurred under seeds 11 and 22 and lowered those seed means. This difference cannot be attributed to random seeds alone. Variation between cases and variation between seed means describe different aspects of the results.
 
-In all 58 parsed responses, RBM and HBM were 100%, and APM reached the maximum possible score for each case. These measures therefore have little room to improve on the current cases. M6 may show a clearer difference in avoiding repeated activities and completing outputs reliably. We will keep the shared evaluation rules and report this limitation when interpreting the comparison.
+In all 58 parsed responses, RBM and HBM were 100%, and APM reached the maximum possible score for each case. These measures therefore have little room to improve on the original cases. The added hard cases test distance, hotel cost and competing interests while keeping the original evaluation visible. Their revised model-performance results remain pending; the checked feasible examples are case-design evidence, not live planning results.
 
 Machine-readable results are in `reports/v3_summary.json` and `reports/full_cohort_audit.json`. The original downloaded ZIP is retained unchanged at `evidence/cohorts/baseline-v3-20261107.zip`, with all 247 file-member checksums in `audit/full_cohort_import_manifest.json`. Its separate pilot folder is excluded from the formal cohort.
 
@@ -77,9 +114,7 @@ Replaying the recorded calls against the fixed datasets reproduced all 189 tool 
 
 Each run's event log matches its saved record. RTC is 100% even for the two failed final generations: both trajectories requested the required tools but did not deliver a parseable final plan. Tool coverage therefore needs to be reported alongside output quality.
 
-## Component-level versus end-to-end evaluation
-
-Component-level checks assess the three search functions (`find_activities`, `find_restaurants`, `find_hotels`) independently for dataset eligibility, filters, uniqueness, and repeatability; they also replay and verify the saved tool results. The trajectory-level RTC metric measures whether the model **requested** each required tool, not whether its output was correct. End-to-end scoring instead assesses the completed itinerary using APM, RBM, HBM, and structurally defined IFR, with failed generations retained as zero-output runs. These are complementary checks: successful tool calls do not imply a valid final itinerary (as the two failed G07 runs demonstrate). The component checks are offline tests, not separately measured production agent success rates. See `reports/v3_tool_trace_checks.json` and `audit/FULL_COHORT_REVIEW.md`.
+Component checks test the search functions separately; end-to-end scoring tests their final itinerary. Successful tools do not guarantee a valid plan, as the two G07 failures demonstrate. The component checks are software tests, not production agent success rates.
 
 ## Grading rubric evidence map
 
@@ -88,7 +123,7 @@ Component-level checks assess the three search functions (`find_activities`, `fi
 | C5.1 — Golden set and defensible ground truth | `reports/golden_contract.json`, `docs/M5_DECISIONS.md`, `docs/EVALUATION_PROTOCOL.md` | 20 fixed cases; rule-based eligible-set ground truth; known preference-capacity limits |
 | C5.2 — Automated, reproducible scoring | `m5eval/`, `tests/`, `scripts/verify_full_cohort.py`, `reports/v3_summary.json` | Offline recomputation from frozen datasets and saved records; no API key required |
 | C5.3 — End-to-end and component-level evaluation | `reports/v3_tool_trace_checks.json`, `audit/FULL_COHORT_REVIEW.md`, primary results above | Search components tested separately; itinerary-level APM/RBM/HBM/IFR; RTC is trajectory coverage |
-| C5.4 — Baseline score and variance over three seeds | `reports/v3_summary.json`, `reports/M5_REPORT.md`, `evidence/cohorts/baseline-v3-20261107.zip` | 20 × 3 records; means and sample SD; seed effect not independently verified |
+| C5.4 — Baseline score and variance over three seeds | `reports/v3_summary.json`, `reports/M5_REPORT.md`, `evidence/cohorts/baseline-v3-20261107.zip` | 20 × 3 records; means and sample SD; seed effect not established for V3; a separate revised-policy repeated-seed pair is documented |
 
 The supplementary LLM-as-a-Judge assessment is additional qualitative evidence, not a replacement for any of C5.1–C5.4.
 
@@ -101,19 +136,23 @@ The supplementary LLM-as-a-Judge assessment is additional qualitative evidence, 
 | G07/seed11: terminal HTTP 429 after bounded retries | 1 | Preserve attempts; missing-output metrics=0 |
 | G07/seed22: unexpected text prefix before JSON | 1 | Preserve raw text; frozen parser rejects it; missing-output metrics=0 |
 
+The primary failure labels used in this original baseline are repeated place (an activity ID selected more than once in the trip) and no output (no readable final itinerary). The [failure recheck](../revision/reports/M5_V3_RECHECK.json) records the case, seed, saved plan and error for every failed record. G05 with seed 33, for example, uses ACT_00813 on both day 1 and day 5. G07 with seed 11 ends with a quota error; G07 with seed 22 contains an unexpected prefix before its JSON.
+
+The added-case analysis also defines budget, distance, preference and invented-place labels, with structure, missing-information and search-grounding labels for other checkable failures. It keeps every applicable label and uses a stated priority order for one primary label per failed plan. Counts and examples for both revised systems require their saved completed groups. Original repeated-place failures are consistent with reusing highly ranked candidates when matching activities are scarce, but that observation alone does not prove a role or repair mechanism caused the outcome. The M6 component-removal comparisons test that explanation. The first design improvement to evaluate is explicit whole-plan checking before a bounded repair.
+
 The journals contain 132 attempted HTTP requests: 122 responses with status 200, five with 429, four with 503 and one with 504. Some requests succeeded after a retry. HTTP errors and failed runs have different counts because one run can contain several requests. Both failed run records were retained.
 
 Mean recorded adapter time was 5,386.64 ms per run, with a range of 1,275.29–35,178.40 ms. These timings include the adapter's attempts/retry waits but exclude inter-run pacing, setup and download time; they are not end-to-end cohort throughput. Raw observable response metadata sums to 153,718 prompt tokens and 18,339 candidate tokens. These are logged usage counts, not a billing receipt. Actual billed cost remains unknown. Dated per-case list-price estimates from the saved usage are now available in [the cost recheck](../revision/reports/M5_V3_COST_ESTIMATES.json). No billing upgrade or purchase was performed.
 
-## Historical evidence and qualitative material
+### Per-case cost estimates
 
-The original project archive contained 75 source files and three unchanged CSV datasets. The historical source notebooks and course materials remain in the private archive. The final repository now includes the three original CSV datasets and two historical source TXT files needed by the supported V3 verification path. The repository preserves the selected evaluation code, reports, and saved evidence. Historical V2 has sixty score records with matching saved inputs, but its original full itineraries and argument/result traces were not recovered from available backups, notebook outputs or Desktop copies. Its score arithmetic can be checked; the original outputs cannot be independently rescored.
+The saved [per-case cost table](../revision/reports/M5_V3_COST_ESTIMATES.json) covers all sixty V3 records. It applies the exact model's standard uncached text-token list prices recorded on 27 November 2026, including thinking tokens where reported. Fifty-four records have complete observed usage and price coverage; their mean estimate is USD 0.001543 per record, with a range of USD 0.000908–0.002114. Six records have incomplete usage, so their full cost remains unknown. The observed subtotal across all sixty records is USD 0.091963; it is not a complete experiment-cost total or an actual bill. No missing usage is replaced with zero.
 
-V2 scores are historical only. They are not used as the baseline for the final analysis because their original full outputs cannot be independently rescored.
+## Historical and supplementary evidence
 
-Twenty later supplementary itineraries were independently rescored; all eighty output-metric comparisons agree with recorded seed-11 score rows. Matching scores do not establish identity with the missing original generations. The earlier G01/seed11 pilot is separately preserved and audited, and is not substituted into V3.
+V2 is historical only because its original full itineraries and argument/result traces were not recovered. Its scores are not used as the final baseline. Later supplementary plans cannot substitute for those missing generations. The original pilot is also kept separate from V3.
 
-The archived qualitative rubric, judge prompt and twenty evidence bundles are preserved. **At the time of the original V3 review (7 November 2026), the initial judge requests had failed and no grades were available.** A subsequent supplementary judge run on 10 November 2026 successfully scored all 58 generated V3 itineraries, including a retry of one judge API failure. The new results are documented in the supplementary section below and in `reports/llm_judge/JUDGE_REPORT.md`. No independent human calibration was carried out. The five primary numerical and trajectory results do not depend on the supplementary judge scores.
+A supplementary model judge scored all 58 readable V3 plans on 10 November 2026. The two failed generations were excluded, so this is a different denominator from the primary sixty-run analysis. The mean was 4.522/5 across four equally weighted criteria. No independent human calibration was performed, and feasibility inconsistencies are disclosed in [the judge report](llm_judge/JUDGE_REPORT.md). The five primary numerical and trajectory outcomes do not depend on these grades.
 
 ## Reproducibility and limitations
 
@@ -123,19 +162,26 @@ Run `python scripts/verify_submission.py` from the repository root to audit the 
 
 The evaluation uses dataset labels for interests and budget. A structurally valid itinerary may still have practical problems that these datasets cannot reveal. The existing preference-capacity cases and the observed service/parser failures limit interpretation. M6 must preserve the shared evaluation and generation conditions, disclose service scheduling/retries and report failures consistently across architectures. V3's fuller evidence does not retroactively validate V2 or establish a baseline-versus-treatment improvement.
 
-We have adopted the case rules, current APM calculation and RTC definition. The cases, code and sixty saved baseline runs remain unchanged. The supporting original datasets and historical verification source files are included in this final repository under data/ and historical/. Any required student contribution declaration must identify actual contributions; this report does not assign roles. Their original hashes and scientific contents are unchanged. 
+The original case rules, APM calculation, RTC definition, data and sixty saved baseline runs remain unchanged. Supporting source and evidence retain their original hashes. This revision adds documented evaluation capabilities without replacing the approved baseline.
 
+## Dataset references and licences
 
-## Supplementary LLM judge results (10 November 2026)
+The following source pages were checked on 27 November 2026. They identify the upstream data used for the approved processed tables. A current upstream download may differ from the frozen M4 snapshot.
 
-An additional **qualitative, supplementary** saved-itinerary evaluation using `gemini-3.1-flash-lite` scored all 58 generated plans on four equally weighted 1–5 criteria (mean 4.522/5). The two baseline generation failures were excluded. This is separate from the five frozen primary metrics and is subject to judge consistency and evidence limitations. Full protocol, results, limitations, and notebook are in [`reports/llm_judge/JUDGE_REPORT.md`](llm_judge/JUDGE_REPORT.md).
+| Dataset | Owner | Source | Licence shown |
+|---|---|---|---|
+| Riyadh Entertainment | Meshal Alsanari | [Kaggle](https://www.kaggle.com/datasets/meshalalsanari/riyadh-entertainment) | MIT |
+| Riyadh Mall | Meshal Alsanari | [Kaggle](https://www.kaggle.com/datasets/meshalalsanari/riyadh-mall) | MIT metadata; the description also states non-commercial research use |
+| Audiala Places | Audiala | [GitHub](https://github.com/audiala/open-data) | CC BY 4.0. Data by Audiala — [audiala.com](https://audiala.com) |
+| Riyadh Restaurants 20K | Fahd, account fahd09 | [Kaggle](https://www.kaggle.com/datasets/fahd09/riyadh-restaurants-20k) | Unknown |
+| Riyadh Hotels | Mohammed Alsubaie | [Kaggle](https://www.kaggle.com/datasets/mohammedalsubaie/riyadh-hotels) | Apache 2.0 |
 
-## Verification chronology
+The restaurant source does not state a redistribution licence, and the shopping source has conflicting terms. These are unresolved permission questions. The approved files are preserved while the team checks the original permission or licence records. Public availability does not itself grant permission to redistribute a CSV. If redistribution is not permitted, the public release needs an authorised download and processing step that reproduces the expected processed-file hashes. The [full source record](../revision/DATA_SOURCES.md) gives titles, owners, URLs, access dates and qualifications.
 
-7 November: primary Baseline V3 evidence and its numerical scores were preserved; early judge attempts had no completed grades. 10 November: supplementary judge results covered the 58 generated itineraries (mean4.522/5), excluding the same two generation failures. 11 November submission review: the 53-test suite and isolated historical-source V3 audit passed without generating new model outputs. The cleaned notebook retains earlier execution outputs and documents the verified workflow; those outputs are not evidence of a new execution of that exact cleaned notebook.
+## Related work
 
-## Dataset references and licences checked on 27 November 2026
+J. Choi, J. Yoon, J. Chen, S. Jha and T. Pfister, “ATLAS: Constraints-Aware Multi-Agent Collaboration for Real-World Travel Planning,” ICLR 2026. [Conference paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6c78ae0c1140902bf3a430b1725bcc4e-Abstract-Conference.html). Its constraint management and repeated plan critique motivate giving the feasibility role explicit checking work. This project uses its own fixed local datasets and bounded workflow; it does not reproduce the ATLAS benchmark.
 
-The activity table combines Riyadh Entertainment and Riyadh Mall by Meshal Alsanari with Audiala Places by Audiala. The two Kaggle pages show MIT metadata; the shopping page also states non-commercial research use, so its terms need clarification. Audiala lists CC BY 4.0 and requests attribution to Audiala, audiala.com. The hotel source, Riyadh Hotels by Mohammed Alsubaie, lists Apache 2.0. Riyadh Restaurants 20K by Fahd (fahd09) lists its licence as Unknown. Permission to redistribute that source has not been confirmed. The processed data files remain unchanged.
+## M5 revision and remaining M6 evidence
 
-Titles, owners, original URLs, access dates and the remaining questions are documented in [Dataset references and licence checks](../revision/DATA_SOURCES.md). These are source-page observations, not a claim that every redistribution right has been cleared.
+M5 now documents the traceable original V3 baseline, variation, pass³, failed-run examples, usage-based cost estimates, a separate repeated-seed check, twenty added checkable requests and the shared constraint-checking and repair instrument. The original cases, datasets and baseline evidence are unchanged. Paired architecture comparisons, component-removal findings, a second-model comparison and the coordinator-model experiment remain M6 evidence under collection. They are not completed M5 results. The two dataset permission questions above also remain open.

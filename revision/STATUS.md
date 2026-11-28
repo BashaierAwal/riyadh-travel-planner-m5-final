@@ -1,6 +1,6 @@
 # Review update status
 
-Updated 28 November 2026. This page separates implemented changes from experiments that still need saved results.
+Updated 28 November 2026. The [main M5 report](../reports/M5_REPORT.md) now integrates the review changes, with the original V3 results kept intact. The report and evaluation instrument are finalised for this revision; new comparative findings are ongoing M6 work. Restaurant redistribution permission and the conflicting shopping-source terms still require clarification. This page distinguishes completed M5 deliverables from the remaining experiments.
 
 | Review request | Current status |
 |---|---|
@@ -26,7 +26,7 @@ Twenty-three new offline tests passed. They include an independent route-distanc
 
 The original evidence verifier passed for all 60 M5 baseline records. The original test suite ran with 45 passing tests and eight optional SDK tests skipped because that SDK is not installed in this local environment. No claim is made that those eight tests ran during this revision.
 
-Two additional numeric-replay tests passed in both working copies. A [cross-platform check](reports/NUMERIC_REPLAY.md) confirmed identical rule decisions for all twenty feasible examples despite tiny route-number rounding differences. Raw hashes and all non-route checks remain exact.
+Two additional numeric-replay tests passed in both working copies. A [cross-platform check](reports/NUMERIC_REPLAY.md) confirmed identical rule decisions for all twenty feasible examples despite tiny route-number rounding differences. Raw hashes and rule decisions remain exact. Native Python 3.13.18 verification and supported local Python 3.12.14 replay pass; the separate note records Python 3.9 error-message differences.
 
 The [registered queue](reports/PRIORITY_EXECUTION.md) prioritises the new hard cases after finishing a started original case. All forty registered cases remain planned; no data or scoring change is made.
 
@@ -47,3 +47,9 @@ Three complete-group reporting tests also passed in each working copy. The repor
 The complete 840-record plan is retained with Gemini. There is no current submission deadline constraint. Hard-case groups run first, followed by the remaining original-case comparisons. A separately saved, bounded service-error supervisor can wait five minutes and continue unstarted records after temporary provider failures; it stops at quota or inspection errors.
 
 A second service supervisor adds readiness checks before controller starts, with bounded waits and no new case attempt while a check fails. Its six software tests passed in each working copy. This operational change preserves the frozen generation settings and all saved outcomes. See the [execution appendix](reports/PRIORITY_EXECUTION.md).
+
+## Final M5 verification on 28 November
+
+The original sixty-record evidence audit passed again. The baseline suite ran 53 tests: 45 passed and eight optional SDK tests were skipped. All 23 revision tests passed. All twenty hard-case examples passed their frozen constraints. The edited report and navigation links were checked. No model requests were made by these final checks. [Verification record](../reports/M5_REVISION_VERIFICATION.json).
+
+The M5 report now contains the added-case rules, shared checking and repair method, original pass³, separate repeated-seed check, per-case cost summary, failure definitions and examples, dataset references and related work. Partial revised experiment counts remain in the progress log and do not replace complete comparisons.

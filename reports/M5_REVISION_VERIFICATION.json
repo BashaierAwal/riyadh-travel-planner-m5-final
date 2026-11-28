@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-28",
+  "scope": "Final M5 report and evaluation-instrument review; not completion of the 840-record M6 study",
+  "baseline_evidence_audit": {
+    "status": "PASS_EVIDENCE_AUDIT",
+    "records": 60,
+    "datasets": 3,
+    "archive_sha256": "920d7dcc64f087f3217012a2c6608d081783eb17598c04a72cab46b643f92ecc",
+    "live_model_requests": 0
+  },
+  "baseline_tests": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "discovered": 53,
+    "passed": 45,
+    "skipped": 8,
+    "failed": 0,
+    "skip_reason": "Optional Gemini SDK integration dependencies are not installed in this local test environment"
+  },
+  "revision_tests": {
+    "passed": 23,
+    "failed": 0,
+    "evidence": "Fixture and offline software checks; not model-performance findings"
+  },
+  "hard_case_examples": {
+    "checked": 20,
+    "passed": 20,
+    "passed_to_planning_models": false
+  },
+  "report_validation": {
+    "edited_local_links_checked": 54,
+    "missing_links": 0,
+    "original_scores_unchanged": true,
+    "original_cases_unchanged": true,
+    "approved_csvs_unchanged": true
+  },
+  "main_103_record_replay": {
+    "supported_python": "3.12.14",
+    "unchanged_verifier_passed": true,
+    "error_text_mappings_required": false,
+    "route_tolerance_km": 1e-12,
+    "native_python_3_13_18_exact_verification": "PASS"
+  },
+  "remaining_external_items": [
+    "Restaurant dataset redistribution permission is unconfirmed",
+    "Shopping-source licence metadata conflicts with its description"
+  ],
+  "remaining_M6_evidence": [
+    "Complete matched comparisons",
+    "Component-removal comparisons",
+    "Second-model comparison",
+    "Coordinator-only comparison",
+    "Final paired statistics and error analysis"
+  ],
+  "updated_document_sha256": {
+    "README.md": "406b9aa749a8efc9bad48fcc405b34213f8bb67968f94790c44e9218142598d5",
+    "reports/M5_REPORT.md": "400f5107210b60e07b0cdcc7ff067194335bfd961865414592a8de97e0dc3a51",
+    "reports/BASELINE_V3_RESULTS.md": "f04301f0703ed61b5252d2554357e4fe71f84f8edf0b80115a2a89b83eb4f7b8",
+    "reports/README.md": "87bd2d1066aa166fa5af9d39c0f9ced340ee5ee2b2da686ba25f3584430cbb88",
+    "revision/STATUS.md": "e4fec389d1a49c22e5bda392ee7c4613771e7182f94812c294916813c75acc99",
+    "revision/reports/PROGRESS.md": "f19a32bb631f46641afb299b16080a65f01059f7ca00c1b43c7b9277c02baa8d",
+    "revision/reports/MAIN_REPLAY_NOTE_103.json": "6437cbcc84704224295ce3c1efaeea55fbe07d25ec0d92bb0e18a042822b0f44"
+  }
+}

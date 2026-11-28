@@ -4,7 +4,7 @@
 
 Start with [BASELINE_V3_RESULTS.md](BASELINE_V3_RESULTS.md): the final primary results table, distinct from historical RESULTS.md.
 
-- `M5_REPORT.md`: method, primary V3 results, limitations and historical comparison.
+- `M5_REPORT.md`: revised method, primary V3 results, pass³, repeated-seed check, harder cases, cost estimates, failure analysis and limitations.
 - `v3_summary.json`: saved V3 statistics at their original precision.
 - `full_cohort_audit.json`: verification and separate recalculation of all sixty records.
 - `v3_tool_trace_checks.json`: checks of recorded tool results.
@@ -21,3 +21,7 @@ Running the frozen evaluation pipeline can regenerate `RESULTS.md` under its ori
 ## Supplementary judge,10 November2026
 
 58 saved V3 plans were judged with overall mean4.522/5; the two generation failures remain unjudged. See [llm_judge/JUDGE_REPORT.md](llm_judge/JUDGE_REPORT.md). The earlier absence of judge grades describes a prior stage, not the final submission status.
+
+## Review extension
+
+The [revised M5 report](M5_REPORT.md) integrates the changes described in the revision folder. The original sixty V3 runs remain the baseline. The twenty added H cases and their feasible examples are evaluation-design evidence, not completed model-performance results. [M6 experiment progress](../revision/reports/PROGRESS.md) is tracked separately. [Source licences](../revision/DATA_SOURCES.md) are documented with unresolved restaurant and shopping-source permissions.
