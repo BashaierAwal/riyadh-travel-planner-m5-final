@@ -1,3 +1,7 @@
+# Current completion target — 29 November 2026
+
+The [scope amendment](../SCOPE_AMENDMENT_2026-11-29.md) defines 540 required Gemini attempts. Of the 200 verified saved attempts described below, 182 count toward the amended design and 18 are preserved supplementary evidence. The selected remainder is 358. The historical 840-entry manifests remain intact. No newer live count is claimed here.
+
 # Current experiment progress
 
 Updated 28 November 2026, 21:43 Riyadh. The revised comparison is incomplete. Counts below describe verified saved snapshots, including failed attempts.

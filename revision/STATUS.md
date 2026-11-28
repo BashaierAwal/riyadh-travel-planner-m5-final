@@ -1,3 +1,7 @@
+# Current scope — 29 November 2026
+
+The [dated amendment](SCOPE_AMENDMENT_2026-11-29.md) replaces the 840-attempt completion target with 540 Gemini attempts: main all forty cases; secondary comparisons on all twenty hard cases. Latest verified evidence contributes 182 attempts; 18 additional saved original-case second-model attempts remain archived outside this target. Remaining selected attempts: 358. Live continuation must be checked before claiming further progress.
+
 # Review update status
 
 Updated 28 November 2026. The [main M5 report](../reports/M5_REPORT.md) now integrates the review changes, with the original V3 results kept intact. The report text and evaluation instrument are updated. Closing every review comment still requires the complete shared M5/M6 comparisons, component-removal runs and model experiments. A finished report edit does not establish completion of those experiments. Restaurant redistribution permission and the conflicting shopping-source terms still require clarification. This page distinguishes completed M5 deliverables from the remaining experiments.
