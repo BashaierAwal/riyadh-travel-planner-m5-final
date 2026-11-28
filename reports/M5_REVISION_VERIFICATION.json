@@ -33,7 +33,7 @@
     "passed_to_planning_models": false
   },
   "report_validation": {
-    "edited_local_links_checked": 57,
+    "edited_local_links_checked": 62,
     "missing_links": 0,
     "original_scores_unchanged": true,
     "original_cases_unchanged": true,
@@ -65,7 +65,8 @@
     "revision/STATUS.md": "e97a8cfc0ff090728863891ed887f8833e321a8d6c5851519149740a3432c7a1",
     "revision/reports/PROGRESS.md": "3fb533c450d5744a0d2457b7aca4271140cf899d2862dacc1a1f7c929d8f10dc",
     "revision/reports/MAIN_REPLAY_NOTE_103.json": "6437cbcc84704224295ce3c1efaeea55fbe07d25ec0d92bb0e18a042822b0f44",
-    "docs/REPRODUCIBILITY.md": "05acabe23651c4613786da59d714acd2db0a8a247936123194a862c1610de14c"
+    "docs/REPRODUCIBILITY.md": "05acabe23651c4613786da59d714acd2db0a8a247936123194a862c1610de14c",
+    "revision/cases/README.md": "723a1d6a29e73543b9446a6f9f083efb4d6f796f2f1c076a81088acaaf00e780"
   },
   "all_review_comments_closed": false,
   "baseline_figure": {
@@ -84,5 +85,11 @@
       "reports/figures/M5_V3_BASELINE.png": "cb31459c88975c973e611f1c768a6e23ec2d0a3fbdc26e000c98f977f9c28858",
       "reports/figures/M5_V3_BASELINE.svg": "3d5853fb4f97900ef4a5698e5e91c3458f9a4403285a26806e41f96285a19117"
     }
+  },
+  "case_catalogue": {
+    "file": "revision/cases/README.md",
+    "original_cases": 20,
+    "added_cases": 20,
+    "generated_from_unchanged_case_json": true
   }
 }
