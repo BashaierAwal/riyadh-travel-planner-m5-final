@@ -54,3 +54,14 @@ Inspect the independent review in `audit/OFFLINE_HARNESS_REVIEW.md`. The offline
 The new baseline-v3-20261107 cohort has all sixty records and journals. The original ZIP is retained byte-for-byte under evidence/cohorts/ and every member's checksum is listed in audit/full_cohort_import_manifest.json. Run `python scripts/verify_full_cohort.py` for independent CSV-based scores, HTTP-text/itinerary linkage, code/data hashes and three-level statistics without model requests. The saved V3 summary is copied unchanged to reports/v3_summary.json. This is a new cohort; the original V2 limitations above remain.
 
 The initial unpaced execution hit a per-minute 429. Subsequent unstarted pairs were paced twelve seconds apart. Neither that failed record nor the later malformed-JSON record was replaced. All outcomes are included in the denominator of sixty. See audit/COHORT_EXECUTION_NOTES.md. Per-run adapter timing excludes scheduling pauses and is not end-to-end throughput. Provider seed behavior and actual billing costs remain unverified.
+
+## Original baseline figure
+
+The M5 report figure is generated from the verified original sixty-record summary in `revision/reports/M5_V3_RECHECK.json`. It contains no partial revised-experiment results. To rebuild it, install the optional plotting package and run:
+
+```bash
+python -m pip install matplotlib==3.11.2
+python scripts/Plot_Original_M5.py
+```
+
+This writes PNG and SVG figures under `reports/figures/` without calling Gemini. The error bars are sample SD across three seed means; the structural outcome counts retain failed runs. The plotting dependency is separate from the baseline's generation and evaluation requirements.

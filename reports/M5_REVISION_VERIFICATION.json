@@ -33,7 +33,7 @@
     "passed_to_planning_models": false
   },
   "report_validation": {
-    "edited_local_links_checked": 55,
+    "edited_local_links_checked": 57,
     "missing_links": 0,
     "original_scores_unchanged": true,
     "original_cases_unchanged": true,
@@ -59,12 +59,30 @@
   ],
   "updated_document_sha256": {
     "README.md": "97bbe9a02cf8056c47fd6f0528b3273d6568f9c2471caa5acee72512083da88e",
-    "reports/M5_REPORT.md": "618bde0d3688f215fabd91beee7c3cf6d6fbca511d95ef9d217fa9ef092c5b22",
+    "reports/M5_REPORT.md": "673f4edf8a3fc22081e7b20f9533a24822929c7a08ee0ea2ff8674203b4cdc50",
     "reports/BASELINE_V3_RESULTS.md": "f04301f0703ed61b5252d2554357e4fe71f84f8edf0b80115a2a89b83eb4f7b8",
     "reports/README.md": "87bd2d1066aa166fa5af9d39c0f9ced340ee5ee2b2da686ba25f3584430cbb88",
     "revision/STATUS.md": "e97a8cfc0ff090728863891ed887f8833e321a8d6c5851519149740a3432c7a1",
     "revision/reports/PROGRESS.md": "3fb533c450d5744a0d2457b7aca4271140cf899d2862dacc1a1f7c929d8f10dc",
-    "revision/reports/MAIN_REPLAY_NOTE_103.json": "6437cbcc84704224295ce3c1efaeea55fbe07d25ec0d92bb0e18a042822b0f44"
+    "revision/reports/MAIN_REPLAY_NOTE_103.json": "6437cbcc84704224295ce3c1efaeea55fbe07d25ec0d92bb0e18a042822b0f44",
+    "docs/REPRODUCIBILITY.md": "05acabe23651c4613786da59d714acd2db0a8a247936123194a862c1610de14c"
   },
-  "all_review_comments_closed": false
+  "all_review_comments_closed": false,
+  "baseline_figure": {
+    "scope": "Verified original sixty-run V3 baseline only",
+    "error_bars": "Sample SD of three seed means, not confidence intervals",
+    "outcomes": {
+      "structurally_valid": 49,
+      "repeated_activities": 9,
+      "no_readable_plan": 2
+    },
+    "visually_checked": true,
+    "matplotlib": "3.11.2",
+    "source_sha256": "d82e655ae3f273b20696325f093f779b569362f91b9d678382438a8e218a9a3a",
+    "files_sha256": {
+      "scripts/Plot_Original_M5.py": "912c881ccfc745a66d6e1c902d0b4d2043d35023b4456533f1ed47b6ff953b50",
+      "reports/figures/M5_V3_BASELINE.png": "cb31459c88975c973e611f1c768a6e23ec2d0a3fbdc26e000c98f977f9c28858",
+      "reports/figures/M5_V3_BASELINE.svg": "3d5853fb4f97900ef4a5698e5e91c3458f9a4403285a26806e41f96285a19117"
+    }
+  }
 }

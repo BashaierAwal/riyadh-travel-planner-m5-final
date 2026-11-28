@@ -92,6 +92,10 @@ All twenty cases have a record for each of the three seeds. Tables display two d
 | IFR | 81.67 | 39.02 | 38.20 | 2.89 |
 | RTC | 100.00 | 0.00 | 0.00 | 0.00 |
 
+![Original M5 V3 scores and structural outcomes](figures/M5_V3_BASELINE.png)
+
+Figure 1. Original V3 results only. Error bars are the sample SD of the three seed means, not confidence intervals. All sixty runs are included in the outcome counts. RTC describes tool coverage and does not certify a successful itinerary. [Vector figure](figures/M5_V3_BASELINE.svg).
+
 | Requested seed | APM (%) | RBM (%) | HBM (%) | IFR (%) | RTC (%) |
 |---|---:|---:|---:|---:|---:|
 | 11 | 91.83 | 95.00 | 95.00 | 80.00 | 100.00 |
