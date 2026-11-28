@@ -75,6 +75,8 @@ Based on the [team M5 project](https://github.com/resanrd0522/riyadh-travel-plan
 
 ## Evidence, dependencies and safe use
 
+The final revision check on 28 November passed all 53 baseline tests, including the SDK integration checks, using the declared dependencies. All 23 revision tests also passed. [Final verification record](reports/M5_REVISION_VERIFICATION.json).
+
 All saved-evidence inputs required by the supported V3 helper are included. Archived notebooks retain historical execution context; they are not automatically equivalent to the supported root command. A run with 45 passing tests and eight SDK tests skipped is possible without optional dependencies; the recorded 53-pass run used the pinned optional SDK. Original source and supplementary judge outputs are retained without claiming that all archived live-generation workflows can be rerun from this export. Credentials must stay outside the repository.
 
 Dataset inclusion supports verification but does not grant additional redistribution or reuse rights. Source descriptions remain in the report; no independent license clearance is implied by publication. See [PUBLIC_RELEASE_NOTES.md](PUBLIC_RELEASE_NOTES.md) for the export scope and limitations.

@@ -1,6 +1,6 @@
 # Review update status
 
-Updated 28 November 2026. The [main M5 report](../reports/M5_REPORT.md) now integrates the review changes, with the original V3 results kept intact. The report and evaluation instrument are finalised for this revision; new comparative findings are ongoing M6 work. Restaurant redistribution permission and the conflicting shopping-source terms still require clarification. This page distinguishes completed M5 deliverables from the remaining experiments.
+Updated 28 November 2026. The [main M5 report](../reports/M5_REPORT.md) now integrates the review changes, with the original V3 results kept intact. The report text and evaluation instrument are updated. Closing every review comment still requires the complete shared M5/M6 comparisons, component-removal runs and model experiments. A finished report edit does not establish completion of those experiments. Restaurant redistribution permission and the conflicting shopping-source terms still require clarification. This page distinguishes completed M5 deliverables from the remaining experiments.
 
 | Review request | Current status |
 |---|---|
@@ -24,7 +24,7 @@ Updated 28 November 2026. The [main M5 report](../reports/M5_REPORT.md) now inte
 
 Twenty-three new offline tests passed. They include an independent route-distance check, adversarial plan checks, a complete fixture pilot, journal replay, recovery checks and refusal of partial comparative results. These are software tests, not live model-performance results.
 
-The original evidence verifier passed for all 60 M5 baseline records. The original test suite ran with 45 passing tests and eight optional SDK tests skipped because that SDK is not installed in this local environment. No claim is made that those eight tests ran during this revision.
+The original evidence verifier passed for all 60 M5 baseline records. The original test suite now passes all 53 tests using the declared pinned dependencies. An earlier local run skipped eight SDK tests; the final isolated dependency check ran them successfully.
 
 Two additional numeric-replay tests passed in both working copies. A [cross-platform check](reports/NUMERIC_REPLAY.md) confirmed identical rule decisions for all twenty feasible examples despite tiny route-number rounding differences. Raw hashes and rule decisions remain exact. Native Python 3.13.18 verification and supported local Python 3.12.14 replay pass; the separate note records Python 3.9 error-message differences.
 
@@ -32,7 +32,7 @@ The [registered queue](reports/PRIORITY_EXECUTION.md) prioritises the new hard c
 
 ## Experiments
 
-The [current progress record](reports/PROGRESS.md) documents the verified 103-record main-grid and 88-record second-model snapshots, quota and service stops, and the second-model continuation. The revised grids remain incomplete; no new hard-case comparative result is claimed.
+The [current progress record](reports/PROGRESS.md) documents the verified 103-record main-grid and 95-record second-model snapshots, quota and service stops, and the second-model continuation. The revised grids remain incomplete; no new hard-case comparative result is claimed.
 
 The [first development pilot](reports/PILOT_v1.md) and [final pilot and repeated-seed check](reports/PREFLIGHT_v2.md) are separate from the formal grids. Their saved evidence passed Colab and local checks.
 
@@ -50,6 +50,6 @@ A second service supervisor adds readiness checks before controller starts, with
 
 ## Final M5 verification on 28 November
 
-The original sixty-record evidence audit passed again. The baseline suite ran 53 tests: 45 passed and eight optional SDK tests were skipped. All 23 revision tests passed. All twenty hard-case examples passed their frozen constraints. The edited report and navigation links were checked. No model requests were made by these final checks. [Verification record](../reports/M5_REVISION_VERIFICATION.json).
+The original sixty-record evidence audit passed again. The final baseline suite ran all 53 tests successfully, with no skips. All 23 revision tests passed. All twenty hard-case examples passed their frozen constraints. The edited report and navigation links were checked. No model requests were made by these final checks. [Verification record](../reports/M5_REVISION_VERIFICATION.json).
 
 The M5 report now contains the added-case rules, shared checking and repair method, original pass³, separate repeated-seed check, per-case cost summary, failure definitions and examples, dataset references and related work. Partial revised experiment counts remain in the progress log and do not replace complete comparisons.

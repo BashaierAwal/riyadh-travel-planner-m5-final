@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "scope": "Final M5 report and evaluation-instrument review; not completion of the 840-record M6 study",
+  "scope": "M5 report and evaluation-instrument verification; the full doctor-requested experimental validation and dataset-permission clarification remain incomplete",
   "baseline_evidence_audit": {
     "status": "PASS_EVIDENCE_AUDIT",
     "records": 60,
@@ -13,10 +13,14 @@
     "pandas": "2.2.3",
     "numpy": "2.3.5",
     "discovered": 53,
-    "passed": 45,
-    "skipped": 8,
+    "passed": 53,
+    "skipped": 0,
     "failed": 0,
-    "skip_reason": "Optional Gemini SDK integration dependencies are not installed in this local test environment"
+    "skip_reason": null,
+    "google_genai": "1.30.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.14.3",
+    "dependency_installation": "Declared dependencies in an isolated temporary directory; project and generation environment unchanged"
   },
   "revision_tests": {
     "passed": 23,
@@ -29,7 +33,7 @@
     "passed_to_planning_models": false
   },
   "report_validation": {
-    "edited_local_links_checked": 54,
+    "edited_local_links_checked": 55,
     "missing_links": 0,
     "original_scores_unchanged": true,
     "original_cases_unchanged": true,
@@ -54,12 +58,13 @@
     "Final paired statistics and error analysis"
   ],
   "updated_document_sha256": {
-    "README.md": "406b9aa749a8efc9bad48fcc405b34213f8bb67968f94790c44e9218142598d5",
-    "reports/M5_REPORT.md": "400f5107210b60e07b0cdcc7ff067194335bfd961865414592a8de97e0dc3a51",
+    "README.md": "97bbe9a02cf8056c47fd6f0528b3273d6568f9c2471caa5acee72512083da88e",
+    "reports/M5_REPORT.md": "618bde0d3688f215fabd91beee7c3cf6d6fbca511d95ef9d217fa9ef092c5b22",
     "reports/BASELINE_V3_RESULTS.md": "f04301f0703ed61b5252d2554357e4fe71f84f8edf0b80115a2a89b83eb4f7b8",
     "reports/README.md": "87bd2d1066aa166fa5af9d39c0f9ced340ee5ee2b2da686ba25f3584430cbb88",
-    "revision/STATUS.md": "e4fec389d1a49c22e5bda392ee7c4613771e7182f94812c294916813c75acc99",
-    "revision/reports/PROGRESS.md": "f19a32bb631f46641afb299b16080a65f01059f7ca00c1b43c7b9277c02baa8d",
+    "revision/STATUS.md": "e97a8cfc0ff090728863891ed887f8833e321a8d6c5851519149740a3432c7a1",
+    "revision/reports/PROGRESS.md": "3fb533c450d5744a0d2457b7aca4271140cf899d2862dacc1a1f7c929d8f10dc",
     "revision/reports/MAIN_REPLAY_NOTE_103.json": "6437cbcc84704224295ce3c1efaeea55fbe07d25ec0d92bb0e18a042822b0f44"
-  }
+  },
+  "all_review_comments_closed": false
 }
