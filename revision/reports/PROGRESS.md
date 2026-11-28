@@ -1,6 +1,6 @@
 # Current experiment progress
 
-Updated 28 November 2026, 21:20 Riyadh. The revised comparison is incomplete. Counts below describe verified saved snapshots, including failed attempts.
+Updated 28 November 2026, 21:43 Riyadh. The revised comparison is incomplete. Counts below describe verified saved snapshots, including failed attempts.
 
 ## Main grid
 
@@ -12,15 +12,15 @@ The checkpoint contains 875 generation requests. Six attempts ended at the regis
 
 ## Second-model grid
 
-The gemini-3.1-flash-lite checkpoint contains 95 of 240 records: 18 original-case records covering G01–G03, and 77 hard-case records. H01–H12 are complete; H13 has five of six records. This hard group also remains incomplete.
+The gemini-3.1-flash-lite checkpoint contains 97 of 240 records: 18 original-case records covering G01–G03, and 79 hard-case records. H01–H13 are complete; H14 has one of six records. This hard group also remains incomplete.
 
-The checkpoint contains 798 generation requests. Thirty-six attempts ended at the registered model-stage request limit. Twenty-six ended with provider-service errors: seventeen HTTP 503 responses, eight connection or timeout failures, and one earlier HTTP 429 daily-quota response. The scheduled continuation stopped after its bounded temporary-error continuations were used. All failed attempts remain included.
+The checkpoint contains 801 generation requests. Thirty-six attempts ended at the registered model-stage request limit. Twenty-eight ended with provider-service errors: nineteen HTTP 503 responses, eight connection or timeout failures, and one earlier HTTP 429 daily-quota response. The scheduled continuation stopped after its bounded temporary-error continuations were used. All failed attempts remain included.
 
-[Second-model 95-record evidence](../evidence/Riyadh_Review_Second_Model_Checkpoint_95.tar.xz). Published archive SHA256: `74d237a6231df3f385e66a1270f10e3828cf7e25ae13abd8f1e00efcdcea6950`. Its files match the downloaded ZIP exactly; ZIP SHA256: `356a7a9653a1099f37905c90ca7f00f76e31b7f8417a63a53a15602e0d2117fc`.
+[Second-model 97-record evidence](../evidence/Riyadh_Review_Second_Model_Checkpoint_97.tar.xz). Published archive SHA256: `e67b8417a31a057788e2cbb912286dc6446048a5b00f17a4c971c24e6ee533a7`. Its files match the downloaded ZIP exactly; ZIP SHA256: `2d47d1b0e462eaaf1dd460ee2e40b11ac4f8929b26c3ee270027d708dfc2da09`.
 
 ## Verification
 
-Both archives passed native exact verification in Colab with Python 3.13.18, including source and dataset checksums, record and journal integrity, scores and dataset-backed tool replay. The archives contain completed records only. The main snapshot was taken while its grid was stopped; the later second-model snapshot excludes its active unfinished attempt. The [main settings audit](MAIN_SETTINGS_CHECK_103.json) and [second-model settings audit](SECOND_MODEL_SETTINGS_CHECK_95.json) checked every saved generation request against its registered model, requested seed, temperature zero and 8,192-output-token ceiling. Requested settings do not prove provider seed determinism.
+Both archives passed native exact verification in Colab with Python 3.13.18, including source and dataset checksums, record and journal integrity, scores and dataset-backed tool replay. The archives contain completed records only. The main snapshot was taken while its grid was stopped; the later second-model snapshot excludes its active unfinished attempt. The [main settings audit](MAIN_SETTINGS_CHECK_103.json) and [second-model settings audit](SECOND_MODEL_SETTINGS_CHECK_97.json) checked every saved generation request against its registered model, requested seed, temperature zero and 8,192-output-token ceiling. Requested settings do not prove provider seed determinism.
 
 The second-model archive also passed the Mac replay check with the documented route-only 1e-12 km tolerance. The main archive has two additional cross-version text differences: Python 3.13 qualifies a missing-argument error with `Tools.`, while local Python 3.9 omits that prefix. The [explicit replay note](MAIN_REPLAY_NOTE_103.json) lists both occurrences. A separate local check with only those exact error-text mappings passed; raw journals were not rewritten. Scores and rule decisions matched exactly. The maximum route-number difference in each archive was 1.4211e-14 km. The system Python 3.9 check needs the listed error-text mappings. A later check with supported Python 3.12.14 passed the unchanged verifier, requiring only the documented route-number tolerance and no error-text mappings. Native Python 3.13.18 exact verification also passed.
 
@@ -28,7 +28,7 @@ The second-model archive also passed the Mac replay check with the documented ro
 
 The queued 28 November continuation ran after the daily quota reset. Main advanced from 54 to 103 records and second model from 61 to 79. The scheduled sequence finished at 11:03 UTC. Reconnecting the notebook later recovered the same runtime and saved source.
 
-At 17:07 UTC (20:07 Riyadh), a new bounded second-model continuation was started after several hours without requests. It checks availability with separate synthetic text before starting an unstarted study case. A live check at 17:38 UTC confirmed both readiness requests returned HTTP 200 and the controller was running. The later continuation stopped at 18:09 UTC after its bounded continuations were used, leaving 95 saved second-model records and no unfinished record. A new bounded continuation was observed active and checking service at 18:20 UTC; the accompanying 95-record archive passed native verification and local Python 3.12 replay with no numerical differences. This is a continuation-start observation, not a claim about any later attempt. The live count can advance beyond the snapshot. Saved failed attempts are never retried. The main grid remains stopped at its daily model quota. Component-removal and coordinator-only grids remain pending.
+At 17:07 UTC (20:07 Riyadh), a new bounded second-model continuation was started after several hours without requests. It checks availability with separate synthetic text before starting an unstarted study case. A live check at 17:38 UTC confirmed both readiness requests returned HTTP 200 and the controller was running. The later continuation stopped at 18:09 UTC after its bounded continuations were used, leaving 95 saved second-model records and no unfinished record. A new bounded continuation was observed active and checking service at 18:20 UTC; the accompanying 95-record archive passed native verification and local Python 3.12 replay with no numerical differences. The continuation then saved two further attempts, both retained HTTP 503 failures. The 18:43 UTC snapshot verified 97 second-model records. Availability probes and cooldowns continued separately; no new case is started while a readiness check fails. A read-only notebook monitor was added to inspect counts and process state without changing experiments. These observations do not establish any later outcome. Saved failed attempts are never retried. The main grid remains stopped at its daily model quota. Component-removal and coordinator-only grids remain pending.
 
 All generation uses frozen source commit `797621176f2148d804d111437713a7c1c3d899b8`, approved data, cases, seeds, prompts, tools and limits. The [execution appendix](PRIORITY_EXECUTION.md) records the order: finish a started original case, then H01–H20, then remaining original cases. All forty inputs remain registered. Hard-group completion is an intermediate milestone, not a reduced study.
 
@@ -36,6 +36,6 @@ All generation uses frozen source commit `797621176f2148d804d111437713a7c1c3d899
 
 The full 840-record Gemini study is retained: main 240, component removals 240, second model 240 and coordinator-only 120. No paid upgrade or provider switch was made. The deadline constraint has been removed.
 
-These snapshots contain 198 of 840 planned study attempts (23.57%), including failures. This percentage measures saved experimental attempts, not overall submission readiness. Complete predefined groups are required before reporting paired estimates, confidence intervals and pass³. The remaining experiments, revised result tables, error analysis and final M6 report are still required.
+These snapshots contain 200 of 840 planned study attempts (23.81%), including failures. This percentage measures saved experimental attempts, not overall submission readiness. Complete predefined groups are required before reporting paired estimates, confidence intervals and pass³. The remaining experiments, revised result tables, error analysis and final M6 report are still required.
 
 The [role-tool audit](ROLE_TOOL_AUDIT_54.json) and [original-case coverage note](ORIGINAL_CASE_COVERAGE.md) remain diagnostics. They do not replace a complete comparison or establish the cause of a revised failure.
