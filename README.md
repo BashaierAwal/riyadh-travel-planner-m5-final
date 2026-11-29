@@ -1,3 +1,7 @@
+## Current review study
+
+The new OpenAI study uses separate matched cohorts; partial Gemini records remain historical evidence. See the [provider amendment and fixed comparison plan](openai_study/PROTOCOL.md). Generation and final analysis are not yet complete. Dataset permission questions remain open.
+
 # Riyadh Travel Planner — M5 Evaluation
 
 The revised M5 report and evaluation instrument are available in this repository. The approved datasets, original twenty cases and sixty V3 baseline records are preserved. Twenty separate hard cases add distance, hotel-cost and competing-interest constraints.
