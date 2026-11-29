@@ -1,6 +1,6 @@
 # Current scope — 29 November 2026
 
-The [dated amendment](SCOPE_AMENDMENT_2026-11-29.md) replaces the 840-attempt completion target with 540 Gemini attempts: main all forty cases; secondary comparisons on all twenty hard cases. Latest verified evidence contributes 182 attempts; 18 additional saved original-case second-model attempts remain archived outside this target. Remaining selected attempts: 358. Live continuation must be checked before claiming further progress.
+The [dated amendment](SCOPE_AMENDMENT_2026-11-29.md) replaces the 840-attempt completion target with 540 Gemini attempts: main all forty cases; secondary comparisons on all twenty hard cases. Latest verified evidence contributes 199 selected attempts; 18 additional saved original-case second-model attempts remain archived outside this target. Remaining selected attempts: 341. The queue is waiting after provider quota errors. A one-time resumption check is scheduled for 11:00:30 Riyadh on 29 November, subject to Colab and Drive remaining available.
 
 # Review update status
 
@@ -36,7 +36,7 @@ The [registered queue](reports/PRIORITY_EXECUTION.md) prioritises the new hard c
 
 ## Experiments
 
-The [current progress record](reports/PROGRESS.md) documents the verified 103-record main-grid and 97-record second-model snapshots, quota and service stops, and the second-model continuation. The revised grids remain incomplete; no new hard-case comparative result is claimed.
+The [current progress record](reports/PROGRESS.md) documents the verified 103-record main-grid, 111-record second-model and three-record component-removal snapshots, quota and service stops, and the second-model continuation. The revised grids remain incomplete; no new hard-case comparative result is claimed.
 
 The [first development pilot](reports/PILOT_v1.md) and [final pilot and repeated-seed check](reports/PREFLIGHT_v2.md) are separate from the formal grids. Their saved evidence passed Colab and local checks.
 
