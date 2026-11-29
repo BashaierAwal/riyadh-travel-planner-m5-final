@@ -9,9 +9,9 @@ The revised M5 report and evaluation instrument are available in this repository
 - [Revised M5 report](reports/M5_REPORT.md)
 - [Primary V3 results, variation and pass³](reports/BASELINE_V3_RESULTS.md)
 - [Original twenty cases and twenty added cases](revision/cases/)
-- [Current 540-attempt study scope](revision/SCOPE_AMENDMENT_2026-11-29.md)
-- [Completion checklist and final analysis](revision/AMENDED_COMPLETION_CHECKLIST.md)
-- [Shared checking and repair protocol](revision/PROTOCOL.md)
+- [Current OpenAI study scope](openai_study/PROTOCOL.md)
+- [Current run and completion instructions](openai_study/README.md)
+- [Shared checking and repair protocol](openai_study/PROTOCOL.md)
 - [Review changes and remaining work](revision/STATUS.md)
 - [Dataset references and licence questions](revision/DATA_SOURCES.md)
 

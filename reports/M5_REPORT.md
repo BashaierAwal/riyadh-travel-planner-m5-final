@@ -189,3 +189,8 @@ J. Choi, J. Yoon, J. Chen, S. Jha and T. Pfister, “ATLAS: Constraints-Aware Mu
 ## M5 revision and remaining M6 evidence
 
 M5 now documents the traceable original V3 baseline, variation, pass³, failed-run examples, usage-based cost estimates, a separate repeated-seed check, twenty added checkable requests and the shared constraint-checking and repair instrument. The original cases, datasets and baseline evidence are unchanged. Paired architecture comparisons, component-removal findings, a second-model comparison and the coordinator-model experiment remain M6 evidence under collection. They are not completed M5 results. The two dataset permission questions above also remain open.
+
+
+## Provider change for the revised M6 comparison
+
+On 29 November, the revised experiment moved to OpenAI after repeated Gemini daily service limits. It starts a new matched cohort using the same approved CSVs, G01–G20, H01–H20, checker and repair rules. The historical M5 V3 and partial Gemini records remain separate. The [dated provider amendment](../openai_study/PROTOCOL.md) records the 540-attempt plan, fixed model snapshots and development-only stage clarification. OpenAI receives no seed parameter; the three runs are labelled repetitions. Revised model-performance findings will be inserted only after the relevant grids are complete and replayed. This change does not alter any original baseline score.
