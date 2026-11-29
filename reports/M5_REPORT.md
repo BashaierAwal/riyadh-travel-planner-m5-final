@@ -194,3 +194,13 @@ M5 now documents the traceable original V3 baseline, variation, pass³, failed-r
 ## Provider change for the revised M6 comparison
 
 On 29 November, the revised experiment moved to OpenAI after repeated Gemini daily service limits. It starts a new matched cohort using the same approved CSVs, G01–G20, H01–H20, checker and repair rules. The historical M5 V3 and partial Gemini records remain separate. The [dated provider amendment](../openai_study/PROTOCOL.md) records the 540-attempt plan, fixed model snapshots and development-only stage clarification. OpenAI receives no seed parameter; the three runs are labelled repetitions. Revised model-performance findings will be inserted only after the relevant grids are complete and replayed. This change does not alter any original baseline score.
+
+<!-- PRIMARY_PROGRESS_START -->
+## Completed main comparison
+
+All 240 matched main attempts have passed evidence replay: forty cases, three repetitions and two systems. This is separate from the original M5 V3 baseline. The component-removal and model comparisons are still being collected, so the full 540-attempt study is not yet complete.
+
+On H01–H20, final constraint success was 80.00% ± 8.66 for the generalist and 76.67% ± 5.77 for the full team. The paired team-minus-generalist difference was -3.33 percentage points, with a 95% interval from -15.00 to 8.33. The interval includes zero, so this study does not establish a clear success advantage for either system. Success on all three repetitions was 65.0% and 55.0% respectively. SD describes the three repetition means; no API seed was sent.
+
+The complete main report, per-attempt scores and case-level statistics are saved in the main evidence bundle. Failures remain in every denominator. Secondary results are needed before connecting a common failure to a particular design choice.
+<!-- PRIMARY_PROGRESS_END -->
