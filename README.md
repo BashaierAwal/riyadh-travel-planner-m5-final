@@ -1,6 +1,6 @@
 ## Current review study
 
-The new OpenAI study uses separate matched cohorts; partial Gemini records remain historical evidence. See the [provider amendment and fixed comparison plan](openai_study/PROTOCOL.md). The [240-attempt main comparison](openai_study/PROGRESS.md) is complete and verified. Secondary comparisons and final combined analysis are still running. Dataset permission questions remain open.
+The new OpenAI study uses separate matched cohorts; partial Gemini records remain historical evidence. See the [provider amendment and fixed comparison plan](openai_study/PROTOCOL.md). All **540 revised attempts are complete and replay-verified**. See the [results and evidence](openai_study/PROGRESS.md). Dataset permission questions remain open.
 
 # Riyadh Travel Planner — M5 Evaluation
 
@@ -12,7 +12,7 @@ The revised M5 report and evaluation instrument are available in this repository
 - [Current OpenAI study scope](openai_study/PROTOCOL.md)
 - [Current run and completion instructions](openai_study/README.md)
 - [Shared checking and repair protocol](openai_study/PROTOCOL.md)
-- [Review changes and remaining work](revision/STATUS.md)
+- [Review changes and evidence](revision/STATUS.md)
 - [Dataset references and licence questions](revision/DATA_SOURCES.md)
 
 M5 reports the original single-agent baseline and defines the extended evaluation. The matched single-agent versus team comparisons and model/component experiments are ongoing M6 work. Their partial results are recorded in [experiment progress](revision/reports/PROGRESS.md), with saved evidence, and are not presented as completed M5 findings.
@@ -45,7 +45,7 @@ Twenty fixed cases cover durations 1–5 days, three budget categories and singl
 | IFR | Structural/dataset validity: 0 or 100 per itinerary; averaged over all runs |
 | RTC | Distinct required tool names observed in the final attempt / 3, as a percentage |
 
-Missing outputs remain in the primary denominator. IFR does not certify geography, opening hours, live prices or bookings; RTC does not prove correct arguments, tool execution or final grounding. The report separates variation across runs, case means and three seed means using sample SD (n−1). Structural pass³ is 80% of the original cases. A separate revised-policy G01 check returned identical readable plans in two runs with seed 11; this does not establish general provider determinism. See [the saved seed-check evidence](revision/reports/PREFLIGHT_v2.md).
+Missing outputs remain in the primary denominator. IFR does not certify geography, opening hours, live prices or bookings; RTC does not prove correct arguments, tool execution or final grounding. The report separates variation across runs, case means and three seed means using sample SD (n−1). Structural pass³ is 80% of the original cases. An earlier Gemini revised-policy G01 check returned identical readable plans in two runs with requested seed 11; this does not establish general provider determinism. See [the saved seed-check evidence](revision/reports/PREFLIGHT_v2.md).
 
 ## Component and end-to-end checks
 

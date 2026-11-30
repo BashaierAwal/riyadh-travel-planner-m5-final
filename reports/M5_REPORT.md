@@ -66,7 +66,7 @@ Every hard case has a saved feasible example checked against the frozen data. Th
 
 The deterministic checker in [revision/constraints.py](../revision/constraints.py) returns each broken rule and its details. Its violation count is the number of entries in that list: failed structural rules, daily routes over their limits, hotel-category or hotel-cost failures, mismatching restaurant slots, and unmet interest quotas. A missing coordinate or price prevents the corresponding check from passing. No readable output receives a no-output violation and fails complete-constraint success. Such failures are reported separately so an unmeasurable route cannot appear better than a measured but invalid route.
 
-The extended measurements retain APM, RBM, HBM, structural IFR and RTC, and add violation count, complete-constraint success, repair rounds, executed tool calls, HTTP requests, tokens and latency. Complete-constraint success also requires every selected place to have appeared in a successful search result. [The case files](../revision/cases/) and [full protocol](../revision/PROTOCOL.md) specify the inputs and rules.
+The extended measurements retain APM, RBM, HBM, structural IFR and RTC, and add violation count, complete-constraint success, repair rounds, executed tool calls, HTTP requests, tokens and latency. Complete-constraint success also requires every selected place to have appeared in a successful search result. [The case files](../revision/cases/) and [current protocol](../openai_study/PROTOCOL.md) specify the inputs and rules.
 
 ## Shared checking and repair policy for M6
 
@@ -74,9 +74,9 @@ Both revised systems receive the same datasets, requests, coordinate fields, sea
 
 The checker reports problems without editing a plan. Both systems may make at most three outer repair rounds. Each round saves the proposed plan, violations found, problems fixed, newly introduced problems and executed tool calls. Per-stage and per-record request limits are also recorded. A failed final stage remains a failure; an intermediate draft cannot replace a missing final answer.
 
-The main matched comparison uses all forty cases, three seeds and both systems. It reports original and hard cases separately. The analysis code reports mean ± sample SD of the three seed means, pass³, one mean paired difference per case, a 95% interval from 20,000 case-level bootstrap draws, and a paired sign-flip test. The case stays together with all its seeds during resampling. Partial groups cannot produce a final comparative table.
+The main matched comparison uses all forty cases, three repetitions and both systems. It reports original and hard cases separately. The analysis code reports mean ± sample SD of the three repetition means, pass³, one mean paired difference per case, a 95% interval from 20,000 case-level bootstrap draws, and a paired sign-flip test. The case stays together with all its repetitions during resampling. Partial groups cannot produce a final comparative table.
 
-Removing the feasibility specialist, removing the repair loop, running a second model and changing only the coordinator are M6 experiments. Their purpose is to test what drives a difference, rather than assume that a team improves performance. They are still incomplete. The original V3 baseline remains the M5 baseline, while the revised matched comparison runs its own baseline because its tools and repair policy differ.
+Removing the feasibility specialist, removing the repair loop, running a second model and changing only the coordinator are M6 experiments. Their purpose is to test what drives a difference, rather than assume that a team improves performance. All four revised comparisons are complete and replay-verified; their results are reported below and in the M6 evaluation. The original V3 baseline remains the M5 baseline, while the revised matched comparison runs its own baseline because its tools and repair policy differ.
 
 A separate G01 check ran twice with seed 11, gemini-3.5-flash-lite and the same revised settings. Both plans were readable, passed the checks and were identical; each used three HTTP requests. This confirms repeatability for that pair only. It does not establish that Gemini always honors seeds or that different seeds produce different outputs. [The preflight record](../revision/reports/PREFLIGHT_v2.md) links the saved evidence. These two records are not pooled with the sixty original V3 runs.
 
@@ -106,7 +106,7 @@ The mean ± SD over the three seed means is 93.50 ± 2.89% for APM, 96.67 ± 2.8
 
 The SD across seed means is about 2.89 percentage points for the four output metrics and zero for RTC. The two G07 failures occurred under seeds 11 and 22 and lowered those seed means. This difference cannot be attributed to random seeds alone. Variation between cases and variation between seed means describe different aspects of the results.
 
-In all 58 parsed responses, RBM and HBM were 100%, and APM reached the maximum possible score for each case. These measures therefore have little room to improve on the original cases. The added hard cases test distance, hotel cost and competing interests while keeping the original evaluation visible. Their revised model-performance results remain pending; the checked feasible examples are case-design evidence, not live planning results.
+In all 58 parsed responses, RBM and HBM were 100%, and APM reached the maximum possible score for each case. These measures therefore have little room to improve on the original cases. The added hard cases test distance, hotel cost and competing interests while keeping the original evaluation visible. The revised model-performance comparison is now complete, as described below. The checked feasible examples remain case-design evidence, separate from live planning results.
 
 Machine-readable results are in `reports/v3_summary.json` and `reports/full_cohort_audit.json`. The original downloaded ZIP is retained unchanged at `evidence/cohorts/baseline-v3-20261107.zip`, with all 247 file-member checksums in `audit/full_cohort_import_manifest.json`. Its separate pilot folder is excluded from the formal cohort.
 
@@ -186,25 +186,17 @@ The restaurant source does not state a redistribution licence, and the shopping 
 
 J. Choi, J. Yoon, J. Chen, S. Jha and T. Pfister, “ATLAS: Constraints-Aware Multi-Agent Collaboration for Real-World Travel Planning,” ICLR 2026. [Conference paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6c78ae0c1140902bf3a430b1725bcc4e-Abstract-Conference.html). Its constraint management and repeated plan critique motivate giving the feasibility role explicit checking work. This project uses its own fixed local datasets and bounded workflow; it does not reproduce the ATLAS benchmark.
 
-## M5 revision and remaining M6 evidence
+## M5 revision and completed M6 evidence
 
-M5 now documents the traceable original V3 baseline, variation, pass³, failed-run examples, usage-based cost estimates, a separate repeated-seed check, twenty added checkable requests and the shared constraint-checking and repair instrument. The original cases, datasets and baseline evidence are unchanged. Paired architecture comparisons, component-removal findings, a second-model comparison and the coordinator-model experiment remain M6 evidence under collection. They are not completed M5 results. The two dataset permission questions above also remain open.
+M5 now documents the traceable original V3 baseline, variation, pass³, failed-run examples, usage-based cost estimates, a separate repeated-seed check, twenty added checkable requests and the shared constraint-checking and repair instrument. The original cases, datasets and baseline evidence are unchanged. The paired architecture comparison, component-removal findings, second-model comparison and coordinator experiment are now complete and reported separately as revised M6 evidence. The two dataset permission questions above also remain open.
 
 
 ## Provider change for the revised M6 comparison
 
-On 29 November, the revised experiment moved to OpenAI after repeated Gemini daily service limits. It starts a new matched cohort using the same approved CSVs, G01–G20, H01–H20, checker and repair rules. The historical M5 V3 and partial Gemini records remain separate. The [dated provider amendment](../openai_study/PROTOCOL.md) records the 540-attempt plan, fixed model snapshots and development-only stage clarification. OpenAI receives no seed parameter; the three runs are labelled repetitions. Revised model-performance findings will be inserted only after the relevant grids are complete and replayed. This change does not alter any original baseline score.
+On 29 November, the revised experiment moved to OpenAI after repeated Gemini daily service limits. It starts a new matched cohort using the same approved CSVs, G01–G20, H01–H20, checker and repair rules. The historical M5 V3 and partial Gemini records remain separate. The [dated provider amendment](../openai_study/PROTOCOL.md) records the 540-attempt plan, fixed model snapshots and development-only stage clarification. OpenAI receives no seed parameter; the three runs are labelled repetitions. The revised model-performance findings below use the complete replayed grids. This change does not alter any original baseline score.
 
-<!-- PRIMARY_PROGRESS_START -->
-## Completed main comparison
 
-All 240 matched main attempts have passed evidence replay: forty cases, three repetitions and two systems. This is separate from the original M5 V3 baseline. The component-removal and model comparisons are still being collected, so the full 540-attempt study is not yet complete.
 
-On H01–H20, final constraint success was 80.00% ± 8.66 for the generalist and 76.67% ± 5.77 for the full team. The paired team-minus-generalist difference was -3.33 percentage points, with a 95% interval from -15.00 to 8.33. The interval includes zero, so this study does not establish a clear success advantage for either system. Success on all three repetitions was 65.0% and 55.0% respectively. SD describes the three repetition means; no API seed was sent.
+## Completed revised comparison
 
-The complete main report, per-attempt scores and case-level statistics are saved in the main evidence bundle. Failures remain in every denominator. Secondary results are needed before connecting a common failure to a particular design choice.
-
-### Completed component checks
-
-On the matched hard cases, success was 70.00% without the feasibility role and 55.00% without the outer repair loop, compared with 76.67% for the full team. Variant-minus-full paired differences were −6.67 points (95% interval −20.00 to 6.67) and −21.67 points (−33.33 to −8.33) respectively. The repair result is consistent with the outer loop helping under this policy; the extra feasibility-role contribution remains uncertain. These comparisons are exploratory. The single generalist also has checking and repair, so this does not establish an advantage from adding more agents. The second-model and coordinator comparisons are still running.
-<!-- PRIMARY_PROGRESS_END -->
+All 540 new OpenAI attempts are complete and replay-verified. On the twenty hard cases, final constraint success was 80.00% for the generalist and 76.67% for the full team. The paired team-minus-generalist difference was -3.33 percentage points (95% interval -15.00 to 8.33). These are revised matched results, separate from the original M5 V3 scores. The [full M6 review report](https://github.com/BashaierAwal/riyadh-travel-planner-m6-multi-agent/blob/m6/review-revision/reports/M6_Review_Report.md) includes component/model comparisons, real failures, repair effects, time and costs. Dataset permission questions remain stated.
