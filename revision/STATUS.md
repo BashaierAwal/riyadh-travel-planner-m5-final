@@ -16,6 +16,10 @@ The approved CSVs, G01–G20 and original sixty-record M5 V3 baseline remain unc
 
 The frozen generation source is M5 commit `b1847286cadf7d64c4003619fae54841da2e2297`. Later reporting changes do not replace that source. OpenAI labels 11/22/33 are repetitions, not API seeds. Two G16 repetition-22 local setup failures remain identified in the denominator; a separate whole-G16 sensitivity is clearly marked post-hoc. See the [connection appendix](../openai_study/CONNECTION_RECOVERY.md).
 
-## Remaining group evidence
+## Dataset permission update
 
-Restaurant redistribution permission and clarification of the mall dataset terms are still needed from the group. These limitations remain visible in [dataset sources](DATA_SOURCES.md). Completing the experiments does not resolve them.
+Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution.
+
+The Riyadh Restaurants 20K dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending.
+
+The original datasets and experimental evidence remain unchanged. The current permission status is documented in [dataset sources](DATA_SOURCES.md). Completing the experiments does not establish redistribution rights, and no claim of complete redistribution clearance is made.
