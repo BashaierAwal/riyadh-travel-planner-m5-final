@@ -45,10 +45,14 @@ The reporter requires all 540 live records with matching settings, models, cases
 
 Main results are separated into original, hard and combined groups. Component and coordinator comparisons use the matched H20 full-team subset. Cost estimates use observed tokens at the published uncached prices; they remain separate from invoices. API labels 11/22/33 are repetitions, not requested seeds. Pilots, repeatability checks and partial Gemini cohorts do not enter the main comparison.
 
-## Before submission
+
+## Final submission status
 
 The completed report includes replayed tables, resource use and real failure examples. Saved evidence and figures are linked from the study progress page.
 
 Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The restaurant dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending.
 
-See the [updated dataset references and licence checks](../revision/DATA_SOURCES.md). No claim of complete redistribution clearance is made. Data and recorded evidence containing material without confirmed redistribution rights should not be publicly shared. Any redistribution remains subject to the applicable source terms and permissions.
+The original datasets, experimental records and evaluation results remain unchanged to preserve reproducibility. The current permission status is documented in [dataset references and licence checks](../revision/DATA_SOURCES.md).
+
+The remaining permission issue concerns data redistribution rather than the scientific results or experimental methodology. Repository access and any further redistribution remain subject to the applicable source terms and permissions.
+
