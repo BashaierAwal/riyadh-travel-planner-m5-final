@@ -33,5 +33,5 @@ The bundle contains separate original/hard main reports, hard-group secondary re
 - State that the scope changed after partial outcomes; secondary conclusions concern H01–H20 only.
 - Report service failures and request-limit failures alongside plan failures and costs. Do not present a cheap failed attempt as better efficiency without its success rate.
 - Include a real saved example for each observed main failure category; state when a category did not occur.
-- Clarify restaurant sharing permission and the conflicting shopping-source terms with the group. Keep unresolved items visible until evidence is received.
+- Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The Riyadh Restaurants 20K dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending. Keep the remaining permission limitation documented in [dataset sources](DATA_SOURCES.md).
 - Check the final report, figures, citations, links and runnable instructions, then review the project link that the professor already has.
