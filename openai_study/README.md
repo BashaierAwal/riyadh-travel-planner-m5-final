@@ -1,3 +1,4 @@
+
 # Revised comparison: run and verify
 
 Read [the fixed study amendment](PROTOCOL.md) first. The actual formal generation source is M5 commit `b1847286cadf7d64c4003619fae54841da2e2297`. Newer report-only commits do not replace that source identity. The approved data, original twenty cases and original M5 baseline are preserved.
@@ -46,4 +47,8 @@ Main results are separated into original, hard and combined groups. Component an
 
 ## Before submission
 
-The completed report includes replayed tables, resource use and real failure examples. Saved evidence and figures are linked from the study progress page. Restaurant permission and clarification of the mall source terms are still needed from the group; do not state that licences are cleared until evidence is received.
+The completed report includes replayed tables, resource use and real failure examples. Saved evidence and figures are linked from the study progress page.
+
+Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The restaurant dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending.
+
+See the [updated dataset references and licence checks](../revision/DATA_SOURCES.md). No claim of complete redistribution clearance is made. Data and recorded evidence containing material without confirmed redistribution rights should not be publicly shared. Any redistribution remains subject to the applicable source terms and permissions.
