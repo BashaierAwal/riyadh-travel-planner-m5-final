@@ -1,6 +1,7 @@
+
 ## Current review study
 
-The new OpenAI study uses separate matched cohorts; partial Gemini records remain historical evidence. See the [provider amendment and fixed comparison plan](openai_study/PROTOCOL.md). All **540 revised attempts are complete and replay-verified**. See the [results and evidence](openai_study/PROGRESS.md). Dataset permission questions remain open.
+The new OpenAI study uses separate matched cohorts; partial Gemini records remain historical evidence. See the [provider amendment and fixed comparison plan](openai_study/PROTOCOL.md). All **540 revised attempts are complete and replay-verified**. See the [results and evidence](openai_study/PROGRESS.md). Written permission was obtained to redistribute the processed Riyadh Mall dataset with proper attribution. Redistribution permission for the restaurant dataset remains pending.
 
 # Riyadh Travel Planner — M5 Evaluation
 
@@ -13,13 +14,14 @@ The revised M5 report and evaluation instrument are available in this repository
 - [Current run and completion instructions](openai_study/README.md)
 - [Shared checking and repair protocol](openai_study/PROTOCOL.md)
 - [Review changes and evidence](revision/STATUS.md)
-- [Dataset references and licence questions](revision/DATA_SOURCES.md)
+- [Dataset references and licence checks](revision/DATA_SOURCES.md)
 
-M5 reports the original single-agent baseline and defines the extended evaluation. The matched single-agent versus team comparisons and model/component experiments are ongoing M6 work. Their partial results are recorded in [experiment progress](revision/reports/PROGRESS.md), with saved evidence, and are not presented as completed M5 findings.
+M5 reports the original single-agent baseline and defines the extended evaluation. The matched single-agent versus team comparisons and model/component experiments were completed as part of M6. The revised OpenAI results and saved evidence are documented in [study progress](openai_study/PROGRESS.md) and are separate from the historical M5 findings.
 
-Dataset references and displayed licences have been checked. Permission to redistribute the restaurant data and the conflicting shopping-source terms still need clarification. The original CSVs have not been changed.
+Dataset references and displayed licences have been checked. Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The restaurant dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending. The original processed CSVs have not been changed.
 
 ## Read first
+
 - [Revised M5 report](reports/M5_REPORT.md)
 - [Final Baseline V3 primary results](reports/BASELINE_V3_RESULTS.md)
 - [Historical V2 results — not the final V3 summary](reports/RESULTS.md)
@@ -27,7 +29,6 @@ Dataset references and displayed licences have been checked. Permission to redis
 - [Evaluation protocol](docs/EVALUATION_PROTOCOL.md)
 
 V3 contains 60 runs from 20 cases and three requested seeds. Of these, 58 returned readable plans and 49 met the structural rules. Mean scores were APM 93.50%, RBM 96.67%, HBM 96.67%, IFR 81.67% and RTC 100%. All failed runs remain included. A separate judge graded the 58 plans with a mean of 4.522/5; those grades are supplementary.
-
 
 ## Research question and task
 
@@ -52,6 +53,7 @@ Missing outputs remain in the primary denominator. IFR does not certify geograph
 Component checks test frozen activity/restaurant/hotel search functions for eligibility, filtering, exclusions, limits and repeatability. End-to-end evaluation checks the saved full itineraries. These are complementary: correct tool calls can still end in malformed JSON or an invalid plan. The supplementary 58-plan model judge is separate from the 60-run primary numerical study, with inconsistent feasibility judgments disclosed.
 
 ## Verify offline
+
 Use Python 3.11 or 3.12. Clone or download this repository, then run from its root:
 
 ```bash
@@ -71,6 +73,7 @@ python scripts/run_checks.py
 The three original CSVs are in data/. The historical files are in historical/. The unchanged archived cohort remains under evidence/cohorts/ as its original integrity-protected ZIP; verification reads it automatically. All source code is available as ordinary folders, rather than inside an outer project ZIP.
 
 ## Important distinctions
+
 - scripts/verify_full_cohort.py checks source fingerprints and therefore must run on matching historical code; the new verify_submission.py handles that isolation automatically.
 - python -m m5eval.evaluate is a legacy V2 path requiring the original historical source/ tree. It is not the supported V3 verification command.
 - notebooks/M5_Baseline_Verification_Clean.ipynb retains the earlier Colab upload workflow and outputs from an earlier run. The repository-root command above is the simpler complete local route.
@@ -85,7 +88,7 @@ The final revision check on 28 November passed all 53 baseline tests, including 
 
 All saved-evidence inputs required by the supported V3 helper are included. Archived notebooks retain historical execution context; they are not automatically equivalent to the supported root command. A run with 45 passing tests and eight SDK tests skipped is possible without optional dependencies; the recorded 53-pass run used the pinned optional SDK. Original source and supplementary judge outputs are retained without claiming that all archived live-generation workflows can be rerun from this export. Credentials must stay outside the repository.
 
-Dataset inclusion supports verification but does not grant additional redistribution or reuse rights. Source descriptions remain in the report; no independent license clearance is implied by publication. See [PUBLIC_RELEASE_NOTES.md](PUBLIC_RELEASE_NOTES.md) for the export scope and limitations.
+Dataset inclusion supports verification but does not grant additional redistribution or reuse rights. Source descriptions remain in the report; no independent licence clearance is implied by publication. See [PUBLIC_RELEASE_NOTES.md](PUBLIC_RELEASE_NOTES.md) for the export scope and limitations.
 
 ## Dataset sources and licences
 
@@ -94,9 +97,11 @@ Source pages were checked on 27 November 2026. The approved processed CSVs remai
 | Source | Owner | Licence shown |
 |---|---|---|
 | [Riyadh Entertainment](https://www.kaggle.com/datasets/meshalalsanari/riyadh-entertainment) | Meshal Alsanari | MIT |
-| [Riyadh Mall](https://www.kaggle.com/datasets/meshalalsanari/riyadh-mall) | Meshal Alsanari | MIT metadata; the description also states non-commercial research use |
+| [Riyadh Mall](https://www.kaggle.com/datasets/meshalalsanari/riyadh-mall) | Meshal Alsanari | MIT metadata; the description also states non-commercial research use. Written permission obtained to include the processed dataset in a public GitHub research repository with proper attribution. |
 | [Audiala Places](https://github.com/audiala/open-data) | Audiala | CC BY 4.0; Data by Audiala — [audiala.com](https://audiala.com) |
-| [Riyadh Restaurants 20K](https://www.kaggle.com/datasets/fahd09/riyadh-restaurants-20k) | Fahd (fahd09) | Unknown |
+| [Riyadh Restaurants 20K](https://www.kaggle.com/datasets/fahd09/riyadh-restaurants-20k) | Fahd (fahd09) | Unknown; redistribution permission pending. |
 | [Riyadh Hotels](https://www.kaggle.com/datasets/mohammedalsubaie/riyadh-hotels) | Mohammed Alsubaie | Apache 2.0 |
 
-The restaurant licence and the conflicting shopping-source description remain unresolved. See [the full source references and checks](revision/DATA_SOURCES.md). No claim of complete redistribution clearance is made.
+Written permission has been obtained from the Riyadh Mall dataset owner to redistribute the processed dataset in a public GitHub research repository with proper attribution. The permission record is retained by the research team. The restaurant dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending.
+
+See [the full source references and checks](revision/DATA_SOURCES.md). No claim of complete redistribution clearance is made. Public availability does not establish redistribution permission. Data without confirmed redistribution rights should not be publicly shared. Any redistribution remains subject to the applicable source terms and permissions.
