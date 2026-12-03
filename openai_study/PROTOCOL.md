@@ -1,3 +1,4 @@
+
 # OpenAI study amendment — 29 November 2026
 
 The Gemini runs were interrupted by daily service limits. The revised comparison uses a new provider and starts a separate cohort. Gemini attempts remain historical evidence and do not fill any cells in this comparison. This change was made after seeing partial Gemini outcomes; it is not an outcome-blind preregistration.
@@ -5,7 +6,7 @@ The Gemini runs were interrupted by daily service limits. The revised comparison
 The approved datasets, G01–G20, H01–H20, scorer, search tools, final constraints, role order and three-repair limit are retained. No witness plan is supplied to a model. The original M5 V3 sixty-run baseline is retained separately.
 
 | Comparison | Cases | Repetitions | Conditions | Attempts |
-|---|---:|---:|---:|---:|
+|---|---:|---:|---|---:|
 | Main | 40 | 3 | Generalist and full team | 240 |
 | Component removals | 20 hard | 3 | Without feasibility; without repair | 120 |
 | Second model | 20 hard | 3 | Generalist and full team | 120 |
@@ -23,7 +24,7 @@ The P00 pilot is operational validation, not evidence that the team always succe
 
 Analysis keeps each case's three repetitions together. Report G20, H20 and combined main results separately, mean and SD, paired case-level bootstrap intervals with 20,000 draws, exploratory sign-flip tests, and success on all three attempts. Compare component removals and the alternate coordinator against the matched H20 full-team subset. All failures remain in denominators. Do not report comparative conclusions until the relevant grid is complete and replay-verified.
 
-Dataset permission questions remain open until the group provides evidence for the restaurant data and clarifies the mall dataset terms. Test completion does not resolve that item.
+**Subsequent dataset permission update:** Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The restaurant dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending. Test completion does not establish redistribution rights. See the [updated dataset references and licence checks](../revision/DATA_SOURCES.md).
 
 Sources: [function calling](https://developers.openai.com/api/docs/guides/function-calling), [model retirement dates](https://developers.openai.com/api/docs/deprecations), [4o mini](https://developers.openai.com/api/docs/models/gpt-4o-mini), [4.1 mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini).
 
