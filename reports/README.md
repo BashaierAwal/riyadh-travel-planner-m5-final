@@ -18,9 +18,9 @@ Start with [BASELINE_V3_RESULTS.md](BASELINE_V3_RESULTS.md): the final primary r
 
 Running the frozen evaluation pipeline can regenerate `RESULTS.md` under its original generic heading. This index remains the guide to its historical scope. Original logs and experiment files are not rewritten to look newer.
 
-## Supplementary judge,10 November2026
+## Supplementary judge, 10 November 2026
 
-58 saved V3 plans were judged with overall mean4.522/5; the two generation failures remain unjudged. See [llm_judge/JUDGE_REPORT.md](llm_judge/JUDGE_REPORT.md). The earlier absence of judge grades describes a prior stage, not the final submission status.
+58 saved V3 plans were judged with overall mean 4.522/5; the two generation failures remain unjudged. See [llm_judge/JUDGE_REPORT.md](llm_judge/JUDGE_REPORT.md). The earlier absence of judge grades describes a prior stage, not the final submission status.
 
 ## Review extension
 
