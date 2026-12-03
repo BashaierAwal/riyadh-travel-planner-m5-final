@@ -1,6 +1,6 @@
 # M5: Evaluation of the Riyadh single-agent travel planner
 
-This revised M5 report presents the verified single-agent baseline and the extended evaluation method. It keeps the approved datasets, original twenty requests and all sixty V3 records unchanged. Twenty separate hard cases add checkable distance, hotel-cost and competing-interest rules. The matched system comparisons, component-removal runs and model comparisons belong to the ongoing M6 evaluation; their partial results are not presented as completed findings here. Dataset references are included below, with two unresolved permission questions stated explicitly.
+This revised M5 report presents the verified single-agent baseline and the extended evaluation method. It keeps the approved datasets, original twenty requests and all sixty V3 records unchanged. Twenty separate hard cases add checkable distance, hotel-cost and competing-interest rules. The matched system comparisons, component-removal runs and model comparisons have been completed as part of the revised M6 evaluation and are reported separately from the original M5 baseline. Dataset references and the current redistribution permission status are documented below.
 
 ## Study status
 
@@ -10,7 +10,7 @@ The JSON parser accepted 58 responses, and 49 itineraries met the structural rul
 
 ## Purpose and course requirements
 
-M5 defines the evaluation method and measures the single-agent baseline proposed in M2. The planner receives trip duration, interests and a budget category. It must select one hotel and exactly two activities and two restaurants per day, without repeating activities. M6 will compare it with a three-agent system using the same inputs, datasets, model settings and evaluation rules.
+M5 defines the evaluation method and measures the single-agent baseline proposed in M2. The planner receives trip duration, interests and a budget category. It must select one hotel and exactly two activities and two restaurants per day, without repeating activities. The revised M6 evaluation compares a single-agent system with a three-agent system using the same inputs, datasets, model settings and evaluation rules within each matched comparison.
 
 The preserved milestone specification, grading rubric, approved M2 and Modules 6/7 establish M5's requirements: at least twenty defensible golden cases, reproducible automated scoring, end-to-end and component evaluation, baseline variation over three seeds, and a trajectory-level metric. LLM judging is supplementary to the four approved numerical outcomes.
 
@@ -180,7 +180,11 @@ The following source pages were checked on 27 November 2026. They identify the u
 | Riyadh Restaurants 20K | Fahd, account fahd09 | [Kaggle](https://www.kaggle.com/datasets/fahd09/riyadh-restaurants-20k) | Unknown |
 | Riyadh Hotels | Mohammed Alsubaie | [Kaggle](https://www.kaggle.com/datasets/mohammedalsubaie/riyadh-hotels) | Apache 2.0 |
 
-The restaurant source does not state a redistribution licence, and the shopping source has conflicting terms. These are unresolved permission questions. The approved files are preserved while the team checks the original permission or licence records. Public availability does not itself grant permission to redistribute a CSV. If redistribution is not permitted, the public release needs an authorised download and processing step that reproduces the expected processed-file hashes. The [full source record](../revision/DATA_SOURCES.md) gives titles, owners, URLs, access dates and qualifications.
+Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The permission record is retained by the research team.
+
+The Riyadh Restaurants 20K source displays an unknown licence. Its owner was contacted to clarify redistribution permissions, and confirmation remains pending.
+
+The original processed datasets and historical experimental records remain unchanged to preserve reproducibility. Public availability does not itself grant permission to redistribute a CSV. Data without confirmed redistribution rights should not be publicly shared. If redistribution is not permitted, the public release needs an authorised download and processing step that reproduces the expected processed-file hashes. No claim of complete redistribution clearance is made. The [full source record](../revision/DATA_SOURCES.md) gives titles, owners, URLs, access dates and qualifications.
 
 ## Related work
 
@@ -188,15 +192,18 @@ J. Choi, J. Yoon, J. Chen, S. Jha and T. Pfister, “ATLAS: Constraints-Aware Mu
 
 ## M5 revision and completed M6 evidence
 
-M5 now documents the traceable original V3 baseline, variation, pass³, failed-run examples, usage-based cost estimates, a separate repeated-seed check, twenty added checkable requests and the shared constraint-checking and repair instrument. The original cases, datasets and baseline evidence are unchanged. The paired architecture comparison, component-removal findings, second-model comparison and coordinator experiment are now complete and reported separately as revised M6 evidence. The two dataset permission questions above also remain open.
-
+M5 now documents the traceable original V3 baseline, variation, pass³, failed-run examples, usage-based cost estimates, a separate repeated-seed check, twenty added checkable requests and the shared constraint-checking and repair instrument. The original cases, datasets and baseline evidence are unchanged. The paired architecture comparison, component-removal findings, second-model comparison and coordinator experiment are now complete and reported separately as revised M6 evidence. Written redistribution permission was obtained for the processed Riyadh Mall dataset with proper attribution, while redistribution permission for the restaurant dataset remains pending.
 
 ## Provider change for the revised M6 comparison
 
-On 29 November, the revised experiment moved to OpenAI after repeated Gemini daily service limits. It starts a new matched cohort using the same approved CSVs, G01–G20, H01–H20, checker and repair rules. The historical M5 V3 and partial Gemini records remain separate. The [dated provider amendment](../openai_study/PROTOCOL.md) records the 540-attempt plan, fixed model snapshots and development-only stage clarification. OpenAI receives no seed parameter; the three runs are labelled repetitions. The revised model-performance findings below use the complete replayed grids. This change does not alter any original baseline score.
+On 29 November, the revised experiment moved to OpenAI after repeated Gemini daily service limits. It started a new matched cohort using the same approved CSVs, G01–G20, H01–H20, checker and repair rules. The historical M5 V3 and partial Gemini records remain separate. The [dated provider amendment](../openai_study/PROTOCOL.md) records the 540-attempt plan, fixed model snapshots and development-only stage clarification.
+
+The OpenAI Responses API did not support a seed parameter in our experimental setup. Therefore, three repetitions were conducted for each test case under identical settings within each configuration. Labels 11, 22 and 33 identify repetitions rather than fixed generation seeds. The analysis reports means, sample standard deviations and paired 95% confidence intervals.
+
+The revised model-performance findings below use the complete replayed grids. This change does not alter any original baseline score.
 
 
 
 ## Completed revised comparison
 
-All 540 new OpenAI attempts are complete and replay-verified. On the twenty hard cases, final constraint success was 80.00% for the generalist and 76.67% for the full team. The paired team-minus-generalist difference was -3.33 percentage points (95% interval -15.00 to 8.33). These are revised matched results, separate from the original M5 V3 scores. The [full M6 review report](https://github.com/BashaierAwal/riyadh-travel-planner-m6-multi-agent/blob/m6/review-revision/reports/M6_Review_Report.md) includes component/model comparisons, real failures, repair effects, time and costs. Dataset permission questions remain stated.
+All 540 new OpenAI attempts are complete and replay-verified. On the twenty hard cases, final constraint success was 80.00% for the generalist and 76.67% for the full team. The paired team-minus-generalist difference was -3.33 percentage points (95% interval -15.00 to 8.33). These are revised matched results, separate from the original M5 V3 scores. The [full M6 review report](https://github.com/BashaierAwal/riyadh-travel-planner-m6-multi-agent/blob/m6/review-revision/reports/M6_Review_Report.md) includes component/model comparisons, real failures, repair effects, time and costs. The current dataset permission status is documented in [DATA_SOURCES.md](../revision/DATA_SOURCES.md).
