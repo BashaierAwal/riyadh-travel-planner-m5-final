@@ -24,4 +24,8 @@ Running the frozen evaluation pipeline can regenerate `RESULTS.md` under its ori
 
 ## Review extension
 
-The [revised M5 report](M5_REPORT.md) integrates the changes described in the revision folder. The original sixty V3 runs remain the baseline. The twenty added H cases and their feasible examples are evaluation-design evidence, not completed model-performance results. [M6 experiment progress](../revision/reports/PROGRESS.md) is tracked separately. [Source licences](../revision/DATA_SOURCES.md) are documented with unresolved restaurant and shopping-source permissions.
+The [revised M5 report](M5_REPORT.md) integrates the changes described in the revision folder. The original sixty V3 runs remain the historical M5 baseline. The twenty added H cases and their feasible examples are evaluation-design evidence, separate from the completed model-performance results.
+
+The revised M6 evaluation is complete, with all 540 OpenAI attempts replay-verified. The [revised M6 results](openai_review/M6_REVISED_RESULTS.md) report the matched architecture comparison, component-removal experiments, model comparisons, failures and resource use.
+
+Written permission was obtained from the Riyadh Mall dataset owner to include the processed dataset in a public GitHub research repository with proper attribution. The Riyadh Restaurants 20K dataset owner was contacted to clarify redistribution permissions, and confirmation remains pending. The current permission status is documented in [source licences](../revision/DATA_SOURCES.md).
